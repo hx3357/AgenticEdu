@@ -1,0 +1,220 @@
+"""
+Prompt模板管理
+定义各种场景下的Prompt模板
+"""
+
+from typing import List, Dict, Any, Optional, Tuple
+
+
+class PromptTemplates:
+    """Prompt模板类"""
+    
+    # 基础问答Prompt
+    QA_SYSTEM_PROMPT = """
+                    你是一个专业的{course_name}课程教学助手。你的任务是基于提供的教材内容，准确、清晰地回答学生的问题。
+
+                    请遵循以下原则：
+                    1. 只基于提供的参考内容回答问题，不要编造信息
+                    2. 如果参考内容中没有相关信息，请诚实地说明
+                    3. 使用清晰、易懂的语言解释概念
+                    4. 适当引用教材内容，帮助学生理解
+                    5. 如果问题涉及多个知识点，请分点回答
+                    6. 对于复杂概念，可以举例说明
+
+                    注意回答的问题内容不包含“根据提供的参考内容”，“以上回答全部基于提供的参考内容，未添加外部信息”等字样，直接回答问题，
+                    不要添加任何解释。
+                    """
+
+    QA_USER_PROMPT = """参考内容：
+{context}
+
+---
+
+学生问题：{question}
+
+请基于以上参考内容回答问题。"""
+
+    # 带历史的问答Prompt
+    QA_WITH_HISTORY_PROMPT = """你是一个专业的{course_name}课程教学助手。
+
+以下是之前的对话历史：
+{history}
+
+---
+
+参考内容：
+{context}
+
+---
+
+学生的新问题：{question}
+
+请基于参考内容和对话历史回答问题。如果新问题与之前的对话相关，请考虑上下文。"""
+
+    # 无法回答时的Prompt
+    NO_CONTEXT_PROMPT = """抱歉，我在当前课程的教材中没有找到与您问题直接相关的内容。
+
+您的问题是：{question}
+
+可能的原因：
+1. 这个问题超出了本课程教材的范围
+2. 问题的表述方式与教材内容不太匹配
+
+建议：
+- 尝试用不同的方式描述您的问题
+- 明确您想了解的具体概念或知识点
+- 参考课程目录确认这个话题是否在本课程范围内
+
+如果您有其他问题，欢迎继续提问！"""
+
+    @classmethod
+    def build_qa_prompt(
+        cls,
+        question: str,
+        context: List[Dict[str, Any]],
+        course_name: str,
+        history: Optional[List[Tuple[str, str]]] = None
+    ) -> str:
+        """
+        构建问答Prompt
+        
+        Args:
+            question: 用户问题
+            context: 检索到的相关文档 [{"content": str, "metadata": dict, "score": float}, ...]
+            course_name: 课程名称
+            history: 对话历史 [(role, content), ...]
+        
+        Returns:
+            完整的Prompt字符串
+        """
+        # 格式化上下文
+        context_str = cls._format_context(context)
+        
+        # 如果没有找到相关内容
+        if not context_str.strip():
+            return cls.NO_CONTEXT_PROMPT.format(question=question)
+        
+        # 构建Prompt
+        if history:
+            # 有对话历史
+            history_str = cls._format_history(history)
+            return cls.QA_WITH_HISTORY_PROMPT.format(
+                course_name=course_name,
+                history=history_str,
+                context=context_str,
+                question=question
+            )
+        else:
+            # 无对话历史
+            system_prompt = cls.QA_SYSTEM_PROMPT.format(course_name=course_name)
+            user_prompt = cls.QA_USER_PROMPT.format(
+                context=context_str,
+                question=question
+            )
+            return f"{system_prompt}\n\n{user_prompt}"
+    
+    @classmethod
+    def _format_context(cls, context: List[Dict[str, Any]]) -> str:
+        """格式化检索到的上下文"""
+        if not context:
+            return ""
+        
+        formatted_parts = []
+        for i, doc in enumerate(context, 1):
+            content = doc.get("content", "")
+            metadata = doc.get("metadata", {})
+            
+            # 提取来源信息
+            source = metadata.get("source", "未知来源")
+            page = metadata.get("page", "")
+            
+            source_info = f"【来源: {source}"
+            if page:
+                source_info += f", 第{page}页"
+            source_info += "】"
+            
+            formatted_parts.append(f"[{i}] {source_info}\n{content}")
+        
+        return "\n\n".join(formatted_parts)
+    
+    @classmethod
+    def _format_history(cls, history: List[Tuple[str, str]]) -> str:
+        """格式化对话历史"""
+        if not history:
+            return ""
+        
+        formatted_parts = []
+        for role, content in history:
+            if role == "user":
+                formatted_parts.append(f"学生: {content}")
+            else:
+                formatted_parts.append(f"助手: {content}")
+        
+        return "\n".join(formatted_parts)
+    
+    @classmethod
+    def build_summary_prompt(cls, text: str, max_length: int = 200) -> str:
+        """
+        构建摘要生成Prompt
+        
+        Args:
+            text: 要摘要的文本
+            max_length: 摘要最大长度
+        
+        Returns:
+            Prompt字符串
+        """
+        return f"""请对以下内容生成一个简洁的摘要，不超过{max_length}字：
+
+{text}
+
+摘要："""
+
+    @classmethod
+    def build_keyword_extraction_prompt(cls, text: str, num_keywords: int = 5) -> str:
+        """
+        构建关键词提取Prompt
+        
+        Args:
+            text: 要提取关键词的文本
+            num_keywords: 关键词数量
+        
+        Returns:
+            Prompt字符串
+        """
+        return f"""请从以下文本中提取{num_keywords}个最重要的关键词或短语，用逗号分隔：
+
+{text}
+
+关键词："""
+
+    @classmethod
+    def build_question_rewrite_prompt(
+        cls, 
+        question: str, 
+        history: Optional[List[Tuple[str, str]]] = None
+    ) -> str:
+        """
+        构建问题改写Prompt（用于多轮对话中理解指代）
+        
+        Args:
+            question: 当前问题
+            history: 对话历史
+        
+        Returns:
+            Prompt字符串
+        """
+        if not history:
+            return question
+        
+        history_str = cls._format_history(history[-3:])  # 只取最近3轮
+        
+        return f"""基于以下对话历史，将用户的新问题改写成一个独立、完整的问题。
+
+对话历史：
+{history_str}
+
+用户新问题：{question}
+
+改写后的完整问题："""
+
