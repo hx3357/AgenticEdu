@@ -63,12 +63,17 @@ class AnthropicAdapter(BaseLLMAdapter):
         # Claude需要max_tokens参数
         if max_tokens is None:
             max_tokens = 4096
-        
+
+        # Anthropic 将 system 与普通消息分开传参
+        system_messages = [msg["content"] for msg in messages if msg.get("role") == "system"]
+        conversation_messages = [msg for msg in messages if msg.get("role") != "system"]
+
         response = await self.client.messages.create(
             model=self.model,
-            messages=messages,
+            messages=conversation_messages,
             temperature=temperature,
             max_tokens=max_tokens,
+            system="\n\n".join(system_messages) if system_messages else None,
             **kwargs
         )
         return response.content[0].text
@@ -83,12 +88,16 @@ class AnthropicAdapter(BaseLLMAdapter):
         """流式多轮对话"""
         if max_tokens is None:
             max_tokens = 4096
-        
+
+        system_messages = [msg["content"] for msg in messages if msg.get("role") == "system"]
+        conversation_messages = [msg for msg in messages if msg.get("role") != "system"]
+
         async with self.client.messages.stream(
             model=self.model,
-            messages=messages,
+            messages=conversation_messages,
             temperature=temperature,
             max_tokens=max_tokens,
+            system="\n\n".join(system_messages) if system_messages else None,
             **kwargs
         ) as stream:
             async for text in stream.text_stream:

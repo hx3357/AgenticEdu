@@ -14,6 +14,7 @@ from app.llm import get_llm_adapter
 from app.knowledge.vector_store import get_vector_store
 from app.knowledge.pdf_processor import PDFProcessor
 from app.knowledge.text_splitter import TextSplitter
+from app.services.course_service import course_service
 
 
 class AgentManager:
@@ -55,20 +56,26 @@ class AgentManager:
         await self._load_existing_courses()
     
     async def _load_existing_courses(self) -> None:
-        """加载已存在的课程（从向量数据库中恢复）"""
-        existing_collections = await self.vector_store.list_collections()
-        
-        for collection_name in existing_collections:
-            if collection_name.startswith("course_"):
-                course_id = collection_name.replace("course_", "")
-                # 创建Agent（课程名称暂用ID，实际应从数据库读取）
-                await self._create_agent(course_id, course_id)
-    
-    async def _create_agent(self, course_id: str, course_name: str) -> CourseAgent:
+        """加载已存在的课程（优先从数据库恢复）"""
+        courses = course_service.list_courses()
+        for course in courses:
+            await self._create_agent(
+                course_id=course["course_code"],
+                course_name=course["course_name"],
+                course_description=course.get("description", ""),
+            )
+
+    async def _create_agent(
+        self,
+        course_id: str,
+        course_name: str,
+        course_description: str = "",
+    ) -> CourseAgent:
         """创建新的课程Agent"""
         agent = CourseAgent(
             course_id=course_id,
             course_name=course_name,
+            course_description=course_description,
             llm_adapter=self.llm_adapter,
             vector_store=self.vector_store,
             retrieval_top_k=settings.retrieval_top_k
@@ -86,13 +93,77 @@ class AgentManager:
         courses = []
         for course_id, agent in self.agents.items():
             doc_count = await agent.get_document_count()
+            course_record = course_service.get_course_by_code(course_id) or {}
+
+            # 根据课程元信息推导状态标志
+            flags: List[str] = []
+            if not (course_record.get("description") or "").strip():
+                flags.append(settings.course_status_missing_description)
+            if doc_count == 0:
+                flags.append(settings.course_status_no_materials)
+
             courses.append({
                 "course_id": course_id,
                 "course_name": agent.course_name,
+                "description": course_record.get("description", ""),
+                "thumbnail_path": course_record.get("thumbnail_path", ""),
+                "class_time": course_record.get("class_time", ""),
+                "semester": course_record.get("semester", ""),
+                "department": course_record.get("department", ""),
                 "document_count": doc_count,
-                "status": "active" if agent.is_initialized else "inactive"
+                "status": "active" if agent.is_initialized else "inactive",
+                "status_flags": flags,
+                "teacher_id": course_record.get("teacher_id"),
             })
         return courses
+
+    async def create_or_update_course(
+        self,
+        course_id: str,
+        course_name: str,
+        description: str = "",
+        class_time: str = "",
+        semester: str = "",
+        department: str = "",
+        teacher_id: Optional[int] = None,
+        thumbnail_path: str = "",
+    ) -> Dict[str, Any]:
+        course = course_service.get_course_by_code(course_id)
+        if course:
+            payload = {
+                "course_name": course_name,
+                "description": description,
+                "class_time": class_time,
+                "semester": semester,
+                "department": department,
+                "teacher_id": teacher_id,
+            }
+            if thumbnail_path:
+                payload["thumbnail_path"] = thumbnail_path
+            course = course_service.update_course(course["id"], payload)
+        else:
+            course = course_service.create_course(
+                course_code=course_id,
+                course_name=course_name,
+                description=description,
+                class_time=class_time,
+                semester=semester,
+                department=department,
+                teacher_id=teacher_id,
+                thumbnail_path=thumbnail_path,
+            )
+
+        agent = self.agents.get(course_id)
+        if not agent:
+            await self._create_agent(
+                course_id=course_id,
+                course_name=course_name,
+                course_description=description,
+            )
+        else:
+            agent.course_name = course_name
+            agent.course_description = description
+        return course
     
     async def add_course_materials(
         self, 
@@ -111,10 +182,18 @@ class AgentManager:
         Returns:
             处理结果信息
         """
+        course = course_service.get_course_by_code(course_id)
+        if not course:
+            raise ValueError(f"课程 {course_id} 不存在，请先创建课程")
+
         # 确保Agent存在
         agent = self.agents.get(course_id)
         if not agent:
-            agent = await self._create_agent(course_id, course_name)
+            agent = await self._create_agent(
+                course_id=course_id,
+                course_name=course_name,
+                course_description=course.get("description", ""),
+            )
         
         processed_files = []
         total_chunks = 0
@@ -160,6 +239,14 @@ class AgentManager:
             
             count = await agent.add_documents(documents)
             
+            course_service.add_course_material(
+                course_id=course["id"],
+                file_name=file.filename,
+                file_path=file_path,
+                chunk_count=count,
+                status="ready",
+            )
+
             processed_files.append(file.filename)
             total_chunks += count
         
@@ -186,7 +273,11 @@ class AgentManager:
         if os.path.exists(course_pdf_dir):
             import shutil
             shutil.rmtree(course_pdf_dir)
-        
+
+        course_record = course_service.get_course_by_code(course_id)
+        if course_record:
+            course_service.delete_course(course_record["id"])
+
         return True
     
     async def perform_answer_task(
@@ -204,11 +295,17 @@ class AgentManager:
                 return
             
             # 转换历史格式
-            history_tuples = None
+            history_messages = []
             if history:
-                history_tuples = [(msg.role, msg.content) for msg in history]
-            
-            result = await agent.answer(question, history=history_tuples)
+                for msg in history:
+                    if isinstance(msg, dict):
+                        history_messages.append(
+                            {"role": msg.get("role", "user"), "content": msg.get("content", "")}
+                        )
+                    else:
+                        history_messages.append({"role": msg.role, "content": msg.content})
+
+            result = await agent.answer(question, history_messages=history_messages)
             self._task_results[task_id] = result
             
         except Exception as e:
@@ -226,6 +323,21 @@ class AgentManager:
         # 更新所有Agent的LLM适配器
         for agent in self.agents.values():
             agent.llm = self.llm_adapter
+
+    async def process_async_task(
+        self,
+        task_id: str,
+        course_id: str,
+        question: str,
+        history: Optional[List] = None
+    ) -> None:
+        """兼容原接口名称"""
+        await self.perform_answer_task(
+            task_id=task_id,
+            course_id=course_id,
+            question=question,
+            history=history,
+        )
     
     async def shutdown(self) -> None:
         """关闭管理器"""

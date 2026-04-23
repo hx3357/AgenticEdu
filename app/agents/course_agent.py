@@ -11,6 +11,9 @@ from app.knowledge.vector_store import IVectorStore
 from app.utils.prompt_templates import PromptTemplates
 
 
+VECTOR_COLLECTION_COURSE_PREFIX = "course_"
+
+
 class CourseAgent(BaseAgent):
     """课程专属Agent"""
     
@@ -18,6 +21,7 @@ class CourseAgent(BaseAgent):
         self, 
         course_id: str, 
         course_name: str,
+        course_description: str,
         llm_adapter: BaseLLMAdapter,
         vector_store: IVectorStore,
         retrieval_top_k: int = 5
@@ -25,10 +29,11 @@ class CourseAgent(BaseAgent):
         super().__init__(agent_id=course_id, name=course_name)
         self.course_id = course_id
         self.course_name = course_name
+        self.course_description = course_description
         self.llm = llm_adapter
         self.vector_store = vector_store
         self.retrieval_top_k = retrieval_top_k
-        self.collection_name = f"course_{course_id}"
+        self.collection_name = f"{VECTOR_COLLECTION_COURSE_PREFIX}{course_id}"
     
     async def initialize(self) -> None:
         """初始化Agent"""
@@ -39,7 +44,8 @@ class CourseAgent(BaseAgent):
     async def answer(
         self, 
         question: str, 
-        history: Optional[List[Tuple[str, str]]] = None
+        history: Optional[List[Tuple[str, str]]] = None,
+        history_messages: Optional[List[Dict[str, str]]] = None,
     ) -> Dict[str, Any]:
         """
         回答问题（非流式）
@@ -52,17 +58,20 @@ class CourseAgent(BaseAgent):
         # 1. 检索相关文档
         relevant_docs = await self._retrieve_context(question)
         
-        # 2. 构建Prompt
-        prompt = PromptTemplates.build_qa_prompt(
+        # 2. 构建结构化消息并调用LLM
+        if history_messages is None and history:
+            history_messages = [{"role": r, "content": c} for r, c in history]
+
+        messages = PromptTemplates.build_chat_messages(
             question=question,
             context=relevant_docs,
-            course_name=self.course_name,
-            history=history
+            course_description=self.course_description,
+            history_messages=history_messages,
         )
-        
+
         # 3. 调用LLM
         # TODO: Tweak prompt, temperature, etc.
-        answer = await self.llm.generate(prompt)
+        answer = await self.llm.chat(messages)
         
         # 4. 提取来源信息
         sources = self._extract_sources(relevant_docs)
@@ -76,22 +85,25 @@ class CourseAgent(BaseAgent):
     async def answer_stream(
         self, 
         question: str, 
-        history: Optional[List[Tuple[str, str]]] = None
+        history: Optional[List[Tuple[str, str]]] = None,
+        history_messages: Optional[List[Dict[str, str]]] = None,
     ) -> AsyncGenerator[str, None]:
         """流式回答问题"""
         # 1. 检索相关文档
         relevant_docs = await self._retrieve_context(question)
         
-        # 2. 构建Prompt
-        prompt = PromptTemplates.build_qa_prompt(
+        # 2. 构建结构化消息并流式调用
+        if history_messages is None and history:
+            history_messages = [{"role": r, "content": c} for r, c in history]
+        messages = PromptTemplates.build_chat_messages(
             question=question,
             context=relevant_docs,
-            course_name=self.course_name,
-            history=history
+            course_description=self.course_description,
+            history_messages=history_messages,
         )
-        
+
         # 3. 流式调用LLM
-        async for chunk in self.llm.generate_stream(prompt):
+        async for chunk in self.llm.chat_stream(messages):
             yield chunk
     
     async def add_documents(self, documents: List[Dict[str, Any]]) -> int:

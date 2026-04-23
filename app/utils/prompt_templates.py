@@ -5,6 +5,8 @@ Prompt模板管理
 
 from typing import List, Dict, Any, Optional, Tuple
 
+from app.config import settings
+
 
 class PromptTemplates:
     """Prompt模板类"""
@@ -66,6 +68,50 @@ class PromptTemplates:
 - 参考课程目录确认这个话题是否在本课程范围内
 
 如果您有其他问题，欢迎继续提问！"""
+
+    @classmethod
+    def build_system_prompt(cls, course_description: str) -> str:
+        """构建课程级 system prompt"""
+        description = course_description.strip() if course_description else "未提供课程描述。"
+        return settings.assistant_role_prompt.format(course_description=description)
+
+    @classmethod
+    def build_retrieval_user_prompt(
+        cls,
+        question: str,
+        context: List[Dict[str, Any]],
+    ) -> str:
+        """构建检索增强后的用户输入"""
+        context_str = cls._format_context(context)
+        if not context_str.strip():
+            return settings.no_context_reply_template.format(question=question)
+        return (
+            f"{settings.retrieval_instruction_prompt}\n\n"
+            f"参考内容：\n{context_str}\n\n"
+            f"学生问题：{question}"
+        )
+
+    @classmethod
+    def build_chat_messages(
+        cls,
+        question: str,
+        context: List[Dict[str, Any]],
+        course_description: str,
+        history_messages: Optional[List[Dict[str, str]]] = None,
+    ) -> List[Dict[str, str]]:
+        """构建结构化消息，优先用于 chat(messages)"""
+        messages: List[Dict[str, str]] = [
+            {"role": "system", "content": cls.build_system_prompt(course_description=course_description)}
+        ]
+        if history_messages:
+            messages.extend(history_messages)
+        messages.append(
+            {
+                "role": "user",
+                "content": cls.build_retrieval_user_prompt(question=question, context=context),
+            }
+        )
+        return messages
 
     @classmethod
     def build_qa_prompt(

@@ -1,0 +1,944 @@
+:root {
+  --color-bg: #f6f6f6;
+  --color-surface: #ffffff;
+  --color-text: #101010;
+  --color-muted: #666666;
+  --color-border: #1f1f1f;
+  --radius: 10px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --font-base: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-base);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  height: 60px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  background: var(--color-surface);
+}
+
+.topbar-title {
+  font-weight: 700;
+}
+
+.topbar-right {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.page-main {
+  padding: var(--space-4);
+  min-height: calc(100vh - 60px);
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.panel {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  padding: var(--space-3);
+}
+
+.stats-grid {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.stat-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.muted {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.btn {
+  background: var(--color-text);
+  color: #fff;
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #fff;
+  border-color: #dc2626;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+  border-color: #b91c1c;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  line-height: 1;
+}
+
+.form-grid {
+  display: grid;
+  gap: var(--space-2);
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px;
+  background: #fff;
+  color: var(--color-text);
+}
+
+textarea {
+  min-height: 120px;
+}
+
+.table {
+  display: grid;
+  gap: 8px;
+}
+
+.course-row {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  cursor: pointer;
+}
+
+.course-row.active {
+  outline: 2px solid var(--color-text);
+}
+
+.upload-line {
+  margin-top: var(--space-2);
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.course-card-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.course-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+  background: #fff;
+}
+
+.course-card img,
+.thumb-placeholder {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+}
+
+.course-card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.course-card-actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   课程状态图标行
+   --------------------------------------------------------------------------- */
+
+.course-status-row {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.status-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-muted);
+  font-size: 12px;
+  cursor: default;
+}
+
+.status-icon-label {
+  line-height: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   浮动新建按钮（FAB）
+   --------------------------------------------------------------------------- */
+
+.fab {
+  position: fixed;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-text);
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transition: opacity 0.15s;
+  z-index: 100;
+}
+
+.fab:hover {
+  opacity: 0.85;
+}
+
+/* ---------------------------------------------------------------------------
+   通用模态对话框
+   --------------------------------------------------------------------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 200;
+  padding: var(--space-4);
+}
+
+.modal-card {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--color-muted);
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: var(--radius);
+  transition: color 0.15s;
+}
+
+.modal-close:hover {
+  color: var(--color-text);
+}
+
+.modal-body {
+  padding: var(--space-4);
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   教材文件列表
+   --------------------------------------------------------------------------- */
+
+.material-file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.material-file-list li {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #fafafa;
+}
+
+.material-empty {
+  font-size: 13px;
+}
+
+/* ---------------------------------------------------------------------------
+   上传行扩展：label 式文件选择
+   --------------------------------------------------------------------------- */
+
+.upload-label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--space-3);
+}
+
+.chat-sessions,
+.chat-main {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: var(--space-2);
+}
+
+.chat-sessions-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+}
+
+.session-item {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  padding: 8px;
+}
+
+.session-item.active {
+  background: #ededed;
+}
+
+.chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-messages {
+  margin: 12px 0;
+  display: grid;
+  gap: 10px;
+  max-height: 55vh;
+  overflow: auto;
+}
+
+.message {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.message-user {
+  background: #f2f2f2;
+}
+
+.message-assistant {
+  background: #fff;
+}
+
+.message-role {
+  font-size: 12px;
+  color: var(--color-muted);
+  margin-bottom: 6px;
+}
+
+.markdown-content p {
+  margin: 0 0 8px 0;
+  line-height: 1.55;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.markdown-content code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f2f2f2;
+  border: 1px solid #d8d8d8;
+}
+
+.markdown-content pre {
+  overflow-x: auto;
+  margin: 8px 0 0 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #111;
+  color: #f7f7f7;
+}
+
+.markdown-content pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+
+.chat-input {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2);
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.login-card {
+  width: min(460px, 90vw);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: var(--space-4);
+}
+
+.login-card form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.error {
+  color: #d00000;
+}
+
+.center {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Notification system
+   --------------------------------------------------------------------------- */
+
+:root {
+  --notif-width: 360px;
+  --notif-anim-duration: 300ms; /* overridden inline by NotificationContainer */
+  --notif-info:    #2f80ed;
+  --notif-warning: #f2994a;
+  --notif-error:   #eb5757;
+}
+
+/* Invisible wrapper — layout only, no background */
+.notif-container {
+  /* positioning set via inline style from NotificationContainer */
+}
+
+/* Single notification card */
+.notif-item {
+  width: var(--notif-width);
+  max-width: calc(100vw - 32px);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  border-left-width: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: notif-in var(--notif-anim-duration) ease both;
+  transition: opacity var(--notif-anim-duration) ease;
+}
+
+.notif-item--info    { border-left-color: var(--notif-info); }
+.notif-item--warning { border-left-color: var(--notif-warning); }
+.notif-item--error   { border-left-color: var(--notif-error); }
+
+/* Header row: icon + title + close button */
+.notif-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Type icon */
+.notif-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.notif-icon--info    { color: var(--notif-info); }
+.notif-icon--warning { color: var(--notif-warning); }
+.notif-icon--error   { color: var(--notif-error); }
+
+/* Title */
+.notif-title {
+  font-weight: 600;
+  font-size: 14px;
+  flex: 1;
+  word-break: break-word;
+}
+
+/* Close button */
+.notif-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0 2px;
+  color: var(--color-muted);
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.notif-close:hover { color: var(--color-text); }
+
+/* Caller label (debug mode only) */
+.notif-caller {
+  font-size: 11px;
+  color: var(--color-muted);
+  font-family: monospace;
+  margin-top: -4px;
+}
+
+/* Body text */
+.notif-content {
+  font-size: 13px;
+  color: var(--color-text);
+  word-break: break-word;
+  line-height: 1.5;
+}
+
+/* Slide-in animation: direction adapts via container flex-direction */
+@keyframes notif-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Chat stream UI
+   --------------------------------------------------------------------------- */
+
+/* 忙状态下禁用按钮外观 */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 输入框禁用时的视觉提示 */
+input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 按钮内旋转 spinner（loading / generating 时替换"发送"文字） */
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn-spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: btn-spin 0.6s linear infinite;
+  vertical-align: middle;
+}
+
+/* 助手消息加载状态：三点跳动动画 */
+.message-loading-dots {
+  display: flex;
+  gap: 5px;
+  padding: 4px 0;
+  align-items: center;
+}
+
+.message-loading-dots span {
+  width: 7px;
+  height: 7px;
+  background: var(--color-muted);
+  border-radius: 50%;
+  animation: dot-bounce 1.2s ease-in-out infinite;
+}
+
+.message-loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.message-loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes dot-bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+/* Debug panel — draggable fixed overlay, default bottom-left */
+.debug-panel {
+  position: fixed;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 9999;
+  background: rgba(20, 20, 20, 0.92);
+  color: #f0f0f0;
+  border: 1px solid #444;
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  min-width: 160px;
+  backdrop-filter: blur(4px);
+  /* prevent text selection while dragging */
+  user-select: none;
+}
+
+.debug-panel-title {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #aaa;
+  font-size: 10px;
+  text-transform: uppercase;
+  cursor: grab;
+}
+
+.debug-panel-title:active {
+  cursor: grabbing;
+}
+
+.debug-panel-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* ---------------------------------------------------------------------------
+   可点击的统计卡片
+   --------------------------------------------------------------------------- */
+
+.stat-card.clickable {
+  cursor: pointer;
+  transition: outline 0.1s;
+}
+
+.stat-card.clickable:hover {
+  outline: 2px solid var(--color-text);
+}
+
+/* ---------------------------------------------------------------------------
+   用户管理对话框 — 工具栏
+   --------------------------------------------------------------------------- */
+
+.um-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.um-search {
+  flex: 1;
+  min-width: 140px;
+}
+
+.um-role-filter {
+  width: 110px;
+}
+
+/* ---------------------------------------------------------------------------
+   数据表格（通用）
+   --------------------------------------------------------------------------- */
+
+.um-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.data-table th {
+  background: #f9f9f9;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.data-table tbody tr:hover td {
+  background: #fafafa;
+}
+
+/* ---------------------------------------------------------------------------
+   分页栏
+   --------------------------------------------------------------------------- */
+
+.um-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-btn {
+  padding: 4px 10px !important;
+  font-size: 14px !important;
+  line-height: 1.2;
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Admin 布局：topbar + (sidebar | page-main)
+   --------------------------------------------------------------------------- */
+
+.admin-body {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  min-height: calc(100vh - 60px);
+}
+
+.admin-sidebar {
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: var(--space-3) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.admin-nav-item {
+  display: block;
+  padding: 9px var(--space-2);
+  border-radius: var(--radius);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.12s;
+}
+
+.admin-nav-item:hover {
+  background: var(--color-bg);
+}
+
+.admin-nav-item.active {
+  background: var(--color-text);
+  color: #fff;
+}
+
+.admin-page-main {
+  background: var(--color-bg);
+}
+
+/* ---------------------------------------------------------------------------
+   RAG 测试 chunk 卡片
+   --------------------------------------------------------------------------- */
+
+.rag-chunk-list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.rag-chunk-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #fff;
+  padding: var(--space-3);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.rag-chunk-meta {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.rag-chunk-score {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.rag-chunk-content {
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-1);
+  margin-top: 2px;
+}
+
+.rag-chunk-content.collapsed {
+  max-height: 120px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.rag-chunk-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--color-muted);
+  padding: 0;
+  text-align: left;
+}
+
+.rag-chunk-toggle:hover {
+  color: var(--color-text);
+}
+
+.rag-query-form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.rag-query-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.rag-topk-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rag-topk-wrap label {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.rag-topk-input {
+  width: 72px !important;
+}

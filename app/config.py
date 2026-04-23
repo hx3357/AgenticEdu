@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     debug: bool = True
     host: str = "0.0.0.0"
     port: int = 8000
+    api_prefix: str = "/api/v1"
+    ws_prefix: str = "/ws"
     
     # OpenAI 配置
     openai_api_key: str = ""
@@ -74,12 +76,58 @@ class Settings(BaseSettings):
     # Celery 配置
     celery_broker_url: str = "redis://localhost:6379/0"
     celery_result_backend: str = "redis://localhost:6379/1"
+
+    # SQLite 配置
+    sqlite_db_path: str = "./data/sqlite/edu_agent.db"
+
+    # Auth 配置
+    jwt_secret_key: str = "please-change-me"
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 720
+    password_salt: str = "edu-agent-salt"
+
+    # Prompt 配置
+    assistant_role_prompt: str = "你是一个学习助手，负责解答学生对于课程的问题。课程描述如下：{course_description}"
+    retrieval_instruction_prompt: str = (
+        "请仅依据参考教材内容回答，不要编造不存在的信息。"
+        "若教材未覆盖问题，请明确说明。回答使用清晰、结构化中文。"
+    )
+    no_context_reply_template: str = "抱歉，我在当前课程教材中未检索到可支撑回答的信息。你的问题是：{question}"
+
+    # Session 配置
+    default_session_title: str = "默认会话"
+    new_session_title_prefix: str = "新会话"
+    session_history_limit: int = 50
+
+    # 对话输入校验
+    max_question_length: int = 2000
+
+    # 文件上传配置
+    course_thumbnail_dir: str = "./data/thumbnails"
+
+    # 课程状态标志常量（供 agent_manager 填充 status_flags 字段使用）
+    course_status_missing_description: str = "missing_description"
+    course_status_no_materials: str = "no_materials"
     
+    # 用户管理分页配置
+    user_page_size_default: int = 10
+    user_page_size_max: int = 100
+
+    # 课程 Code 自动生成配置
+    # 去掉易混淆字符 0/O/I/l/1
+    course_code_alphabet: str = "abcdefghjkmnpqrstuvwxyz23456789"
+    course_code_length: int = 10
+    course_code_max_retries: int = 5
+
     # 知识库配置
     pdf_storage_dir: str = "./data/pdfs"
     chunk_size: int = 1000
     chunk_overlap: int = 200
     retrieval_top_k: int = 5
+
+    # RAG 调试配置
+    rag_test_default_top_k: int = 5
+    rag_test_max_top_k: int = 50
     
     @property
     def redis_url(self) -> str:

@@ -6,11 +6,16 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import router as api_router
 from app.api.websocket import router as ws_router
+from app.api.auth_routes import router as auth_router
+from app.api.user_routes import router as user_router
 from app.config import settings
 from app.agents.agent_manager import AgentManager
+from app.db import get_db
+from app.services.auth_service import auth_service
 
 
 def print_config_info():
@@ -18,14 +23,14 @@ def print_config_info():
     from app.config import ENV_FILE, BASE_DIR
     
     print("=" * 50)
-    print("📋 配置信息")
+    print("配置")
     print("=" * 50)
     print(f"  项目目录: {BASE_DIR}")
-    print(f"  .env文件: {ENV_FILE} ({'✅ 存在' if ENV_FILE.exists() else '❌ 不存在'})")
+    print(f"  .env文件: {ENV_FILE} ({'存在' if ENV_FILE.exists() else '不存在'})")
     print(f"  环境: {settings.app_env}")
     print(f"  调试模式: {settings.debug}")
     print(f"  默认LLM: {settings.default_llm_provider}")
-    print(f"  DeepSeek Key: {'✅ 已配置' if settings.deepseek_api_key else '❌ 未配置'}")
+    print(f"  DeepSeek Key: {'已配置' if settings.deepseek_api_key else '未配置'}")
     print(f"  向量数据库: {settings.vector_db_type}")
     print("=" * 50)
 
@@ -42,6 +47,10 @@ async def lifespan(app: FastAPI):
     
     
     # Initialize Agent Manager
+    db = get_db()
+    db.init_schema()
+    auth_service.ensure_seed_users()
+
     agent_manager = AgentManager()
     await agent_manager.initialize()
     app.state.agent_manager = agent_manager
@@ -76,8 +85,11 @@ def create_app() -> FastAPI:
     )
     
     # Register routes
-    app.include_router(api_router, prefix="/api/v1")
-    app.include_router(ws_router, prefix="/ws")
+    app.include_router(auth_router, prefix=settings.api_prefix)
+    app.include_router(user_router, prefix=settings.api_prefix)
+    app.include_router(api_router, prefix=settings.api_prefix)
+    app.include_router(ws_router, prefix=settings.ws_prefix)
+    app.mount("/static", StaticFiles(directory="data"), name="static")
     
     @app.get("/")
     async def root():
