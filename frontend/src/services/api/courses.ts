@@ -81,6 +81,13 @@ export function deleteCourse(token: string, courseId: string) {
   })
 }
 
+export function deleteCourseMaterial(token: string, courseId: string, materialId: number) {
+  return apiRequest<{ message: string }>(`/courses/${courseId}/materials/${materialId}`, {
+    method: 'DELETE',
+    token,
+  })
+}
+
 export async function uploadCourseThumbnail(token: string, courseId: string, file: File) {
   const formData = new FormData()
   formData.append('file', file)

@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useParams } from 'react-router-dom'
-import ReactMarkdown from 'react-markdown'
-import remarkGfm from 'remark-gfm'
 import { useAuth } from '../features/auth/AuthContext'
+import { BlockRenderer } from '../features/blocks'
+import { displayNotification } from '../features/notifications/NotificationContext'
 import { createSession, getSessionDetail, listSessions, resetSession } from '../services/api/chat'
 import { useChatStream } from '../hooks/useChatStream'
-import type { ChatMessage } from '../types/api'
+import type { AnswerBlock, BaseContextBlock, ContextBlock, FunctionBlock, ReturnBlock } from '../types/api'
+import { BLOCK_TYPE } from '../types/api'
+
+const QUIZ_SET_FUNCTION_NAME = 'quiz_set'
 
 export function ChatPage() {
   const { courseId } = useParams()
@@ -14,7 +17,7 @@ export function ChatPage() {
   const queryClient = useQueryClient()
   const [selectedSession, setSelectedSession] = useState('')
   const [question, setQuestion] = useState('')
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
+  const [blocks, setBlocks] = useState<ContextBlock[]>([])
 
   // 消息列表滚动锚点
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -38,49 +41,113 @@ export function ChatPage() {
   })
 
   useEffect(() => {
-    if (detailQuery.data?.session.messages) {
-      setChatMessages(detailQuery.data.session.messages)
+    if (detailQuery.data) {
+      // 处理反序列化警告
+      const warnings = detailQuery.data.warnings ?? []
+      for (const w of warnings) {
+        displayNotification({ caller: 'ChatPage', type: 'warning', title: '上下文加载警告', content: w })
+      }
+      setBlocks(detailQuery.data.blocks ?? [])
     }
   }, [detailQuery.data])
 
-  const { chatStatus, streamingContent, sendMessage } = useChatStream({
+  const { chatStatus, streamingContent, sendMessage, submitQuiz } = useChatStream({
     courseId: courseId ?? '',
     sessionId: selectedSession,
     token: token ?? '',
-    onMessageComplete: (fullAnswer, sentQuestion) => {
-      setChatMessages((prev) => [
-        ...prev,
-        { role: 'user', content: sentQuestion },
-        { role: 'assistant', content: fullAnswer },
-      ])
-      setQuestion('')
+    onMessageComplete: (answerBlock: AnswerBlock, sentQuestion: string, isQuizSubmit: boolean) => {
+      if (isQuizSubmit) {
+        // quiz 批改回合：只追加 AnswerBlock，不追加本地 QuestionBlock
+        setBlocks((prev) => [...prev, answerBlock])
+      } else {
+        // 普通聊天：追加本地 QuestionBlock + AnswerBlock
+        const questionBlock: BaseContextBlock = {
+          block_id: `local-q-${Date.now()}`,
+          block_index: -1,
+          block_type: BLOCK_TYPE.QUESTION,
+          role: 'user',
+          content: sentQuestion,
+        }
+        setBlocks((prev) => [...prev, questionBlock, answerBlock])
+        setQuestion('')
+      }
       void queryClient.invalidateQueries({ queryKey: ['session-detail', selectedSession] })
     },
   })
 
-  // 历史消息 + 流式"幽灵"气泡，loading/generating 期间同时追加用户提问和助手占位消息
-  const displayMessages = useMemo<ChatMessage[]>(() => {
+  // quiz_set 相关：建 call_block_id -> ReturnBlock 索引
+  const returnBlockMap = useMemo<Map<string, ReturnBlock>>(() => {
+    const map = new Map<string, ReturnBlock>()
+    for (const b of blocks) {
+      if (b.block_type === BLOCK_TYPE.RETURN) {
+        const rb = b as ReturnBlock
+        if (rb.call_block_id) {
+          map.set(rb.call_block_id, rb)
+        }
+      }
+    }
+    return map
+  }, [blocks])
+
+  const handleQuizSubmit = useCallback(
+    (quizBlockId: string, answers: Array<{ question_id: string; user_answer: string }>) => {
+      submitQuiz({ quizBlockId, answers, mode: 'submit' })
+    },
+    [submitQuiz],
+  )
+
+  const handleQuizAbandon = useCallback(
+    (quizBlockId: string) => {
+      submitQuiz({ quizBlockId, answers: [], mode: 'abandon' })
+    },
+    [submitQuiz],
+  )
+
+  // 历史 blocks + 流式"幽灵" AnswerBlock
+  const displayBlocks = useMemo<ContextBlock[]>(() => {
     if (chatStatus === 'loading') {
-      return [
-        ...chatMessages,
-        { role: 'user', content: question },
-        { role: 'assistant', content: '' },
-      ]
+      const ghostQuestion: BaseContextBlock = {
+        block_id: 'ghost-q',
+        block_index: -1,
+        block_type: BLOCK_TYPE.QUESTION,
+        role: 'user',
+        content: question,
+      }
+      const ghostAnswer: AnswerBlock = {
+        block_id: 'ghost-a',
+        block_index: -1,
+        block_type: BLOCK_TYPE.ANSWER,
+        role: 'assistant',
+        content: '',
+        reference: [],
+      }
+      return [...blocks, ghostQuestion, ghostAnswer]
     }
     if (chatStatus === 'generating') {
-      return [
-        ...chatMessages,
-        { role: 'user', content: question },
-        { role: 'assistant', content: streamingContent },
-      ]
+      const ghostQuestion: BaseContextBlock = {
+        block_id: 'ghost-q',
+        block_index: -1,
+        block_type: BLOCK_TYPE.QUESTION,
+        role: 'user',
+        content: question,
+      }
+      const ghostAnswer: AnswerBlock = {
+        block_id: 'ghost-a',
+        block_index: -1,
+        block_type: BLOCK_TYPE.ANSWER,
+        role: 'assistant',
+        content: streamingContent,
+        reference: [],
+      }
+      return [...blocks, ghostQuestion, ghostAnswer]
     }
-    return chatMessages
-  }, [chatMessages, chatStatus, streamingContent, question])
+    return blocks
+  }, [blocks, chatStatus, streamingContent, question])
 
-  // 消息更新时自动滚动到底部
+  // blocks 更新时自动滚动到底部
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [displayMessages])
+  }, [displayBlocks])
 
   const activeSessionTitle = useMemo(
     () => sessionsQuery.data?.sessions.find((item) => item.session_code === selectedSession)?.title ?? '会话',
@@ -130,27 +197,24 @@ export function ChatPage() {
           </button>
         </div>
         <div className="chat-messages">
-          {displayMessages.map((item, idx) => (
-            <div key={`${item.role}-${idx}`} className={`message message-${item.role}`}>
-              <div className="message-role">{item.role === 'user' ? '学生' : '助手'}</div>
-              {item.role === 'assistant' ? (
-                item.content === '' && chatStatus === 'loading' ? (
-                  // loading 状态：三点跳动加载动画
-                  <div className="message-loading-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                ) : (
-                  <div className="markdown-content">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{item.content}</ReactMarkdown>
-                  </div>
-                )
-              ) : (
-                <div>{item.content}</div>
-              )}
-            </div>
-          ))}
+          {displayBlocks.map((block, idx) => {
+            const isQuizSet =
+              block.block_type === BLOCK_TYPE.FUNCTION &&
+              (block as FunctionBlock).function_name === QUIZ_SET_FUNCTION_NAME
+            const returnBlock = isQuizSet ? (returnBlockMap.get(block.block_id) ?? null) : undefined
+
+            return (
+              <BlockRenderer
+                key={block.block_id ?? idx}
+                block={block}
+                isStreaming={block.block_id === 'ghost-a' && chatStatus === 'loading'}
+                returnBlock={returnBlock}
+                onQuizSubmit={isQuizSet ? handleQuizSubmit : undefined}
+                onQuizAbandon={isQuizSet ? handleQuizAbandon : undefined}
+                isQuizSubmitting={isQuizSet ? isBusy : undefined}
+              />
+            )
+          })}
           {/* 滚动锚点 */}
           <div ref={messagesEndRef} />
         </div>

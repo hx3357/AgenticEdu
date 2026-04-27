@@ -5,6 +5,7 @@ import { useAuth } from '../features/auth/AuthContext'
 import { deleteCourse, listCourses } from '../services/api/courses'
 import { CourseCard } from '../components/CourseCard'
 import { CourseFormDialog } from '../features/courses/CourseFormDialog'
+import { QuestionBankDialog } from '../features/questionBank/QuestionBankDialog'
 import { FAB_OFFSET } from '../features/courses/constants'
 import { displayNotification } from '../features/notifications/NotificationContext'
 import type { Course } from '../types/api'
@@ -22,6 +23,7 @@ export function TeacherCoursesPage() {
 
   const [createOpen, setCreateOpen] = useState(false)
   const [editCourse, setEditCourse] = useState<Course | null>(null)
+  const [questionBankCourse, setQuestionBankCourse] = useState<Course | null>(null)
 
   const deleteCourseMutation = useMutation({
     mutationFn: (courseId: string) => deleteCourse(token!, courseId),
@@ -97,6 +99,20 @@ export function TeacherCoursesPage() {
           course={editCourse}
           onClose={() => setEditCourse(null)}
           onSaved={() => setEditCourse(null)}
+          onOpenQuestionBank={() => {
+            setQuestionBankCourse(editCourse)
+            setEditCourse(null)
+          }}
+        />
+      )}
+
+      {/* 题库编辑对话框 */}
+      {questionBankCourse && (
+        <QuestionBankDialog
+          open
+          courseId={questionBankCourse.course_id!}
+          courseName={questionBankCourse.course_name}
+          onClose={() => setQuestionBankCourse(null)}
         />
       )}
     </div>

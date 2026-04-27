@@ -11,7 +11,10 @@ from app.api.dependencies import get_current_user, require_roles
 from app.config import settings
 from app.services.auth_service import auth_service
 from app.services.course_service import course_service
+from app.knowledge.questionbank.question_bank_service import question_bank_service
 from app.services.session_service import session_service
+from app.agents.context.errors import ContextSerializationError
+from app.knowledge.material.file_processors import UnsupportedFileTypeError
 from app.utils.id_generator import generate_course_code
 
 router = APIRouter(tags=["问答服务"])
@@ -21,27 +24,33 @@ router = APIRouter(tags=["问答服务"])
 # 请求/响应模型
 # ============================================
 
-class Message(BaseModel):
-    """对话消息"""
-    role: str = Field(..., description="角色: user/assistant")
-    content: str = Field(..., description="消息内容")
-
 
 class AskRequest(BaseModel):
     """问答请求"""
     course_id: str = Field(..., description="课程ID")
     question: str = Field(..., description="用户问题")
-    user_id: Optional[str] = Field(None, description="用户ID（可选）")
     session_id: Optional[str] = Field(None, description="会话ID（可选，不传则使用默认会话）")
-    history: Optional[List[Message]] = Field(default=[], description="对话历史")
+
+
+class ReferenceChunkResponse(BaseModel):
+    id: int
+    content: str
+    source: str
+    page: str
+    score: float
 
 
 class AskResponse(BaseModel):
-    """问答响应"""
-    answer: str = Field(..., description="回答内容")
-    sources: List[str] = Field(default=[], description="参考来源")
-    course_id: str = Field(..., description="课程ID")
-    session_id: str = Field(..., description="会话ID")
+    """问答响应（AnswerBlock 的 API 表示）"""
+    block_id: str
+    block_index: int
+    block_type: str
+    role: str
+    content: str
+    reference: List[ReferenceChunkResponse] = []
+    course_id: str
+    session_id: str
+    warnings: List[str] = []
 
 
 class AsyncTaskResponse(BaseModel):
@@ -100,12 +109,12 @@ def _resolve_or_create_session(course_code: str, user_id: int, session_code: Opt
         raise HTTPException(status_code=404, detail=f"课程 {course_code} 不存在")
 
     if session_code:
-        session = session_service.get_session_by_code(session_code, user_id=user_id)
-        if not session:
+        sess = session_service.get_session_by_code(session_code, user_id=user_id)
+        if not sess:
             raise HTTPException(status_code=404, detail=f"会话 {session_code} 不存在")
-        if int(session["course_id"]) != int(course["id"]):
+        if int(sess["course_id"]) != int(course["id"]):
             raise HTTPException(status_code=400, detail="会话不属于当前课程")
-        return session
+        return sess
 
     return session_service.ensure_default_session(course_id=course["id"], user_id=user_id)
 
@@ -118,23 +127,20 @@ def _resolve_or_create_session(course_code: str, user_id: int, session_code: Opt
 async def ask_question(request: Request, body: AskRequest):
     """
     同步问答接口
-    
-    - **course_id**: 课程ID，用于选择对应的Agent
+
+    - **course_id**: 课程ID
     - **question**: 用户的问题
-    - **history**: 可选的对话历史，用于多轮对话
+    - **session_id**: 可选，不传则使用默认会话
     """
     agent_manager = request.app.state.agent_manager
-    
+
     try:
-        # 解析用户身份（优先token，其次兼容旧user_id）
-        user_id = None
+        # 解析用户身份
         auth_header = request.headers.get("Authorization", "")
         if auth_header.startswith("Bearer "):
             token = auth_header.replace("Bearer ", "", 1)
             payload = auth_service.decode_access_token(token)
             user_id = int(payload["sub"])
-        elif body.user_id:
-            user_id = int(body.user_id)
         else:
             raise HTTPException(status_code=401, detail="缺少认证信息")
 
@@ -144,39 +150,30 @@ async def ask_question(request: Request, body: AskRequest):
             session_code=body.session_id,
         )
 
-        # 获取对应课程的Agent
         agent = await agent_manager.get_agent(body.course_id)
         if not agent:
-            raise HTTPException(
-                status_code=404, 
-                detail=f"未找到课程 {body.course_id} 的Agent"
-            )
-        
-        # 优先使用持久化session上下文，兼容历史字段作为补充
-        history_messages = session_service.get_message_history_for_llm(
-            session_id=session["id"],
-            limit=settings.session_history_limit,
-        )
-        if not history_messages and body.history:
-            history_messages = [{"role": msg.role, "content": msg.content} for msg in body.history]
-        
-        # 调用Agent回答问题
-        result = await agent.answer(body.question, history_messages=history_messages)
-        session_service.append_message(session["id"], "user", body.question)
-        session_service.append_message(
-            session["id"],
-            "assistant",
-            result["answer"],
-            sources=result.get("sources", []),
-        )
-        
+            raise HTTPException(status_code=404, detail=f"未找到课程 {body.course_id} 的Agent")
+
+        try:
+            answer_block = await agent.ask(session_id=session["id"], question=body.question)
+        except ContextSerializationError as exc:
+            raise HTTPException(status_code=500, detail=f"上下文序列化失败: {exc}")
+
+        # 取出并清空反序列化警告（加载 context 时可能产生）
+        deser_warnings = agent.context_manager.flush_warnings(session["id"])
+
         return AskResponse(
-            answer=result["answer"],
-            sources=result.get("sources", []),
+            block_id=answer_block.block_id,
+            block_index=answer_block.block_index,
+            block_type=answer_block.block_type.value,
+            role=answer_block.role.value,
+            content=answer_block.content,
+            reference=[r.__dict__ for r in answer_block.reference],
             course_id=body.course_id,
             session_id=session["session_code"],
+            warnings=deser_warnings,
         )
-        
+
     except HTTPException:
         raise
     except Exception as e:
@@ -185,43 +182,48 @@ async def ask_question(request: Request, body: AskRequest):
 
 @router.post("/ask/async", response_model=AsyncTaskResponse, summary="异步问答")
 async def ask_question_async(
-    request: Request, 
+    request: Request,
     body: AskRequest,
-    background_tasks: BackgroundTasks
+    background_tasks: BackgroundTasks,
 ):
     """
     异步问答接口（适合复杂问题）
-    
+
     返回任务ID，通过 /task/{task_id} 查询结果
     """
     import uuid
-    
+
     agent_manager = request.app.state.agent_manager
-    
-    # 检查Agent是否存在
+
     agent = await agent_manager.get_agent(body.course_id)
     if not agent:
-        raise HTTPException(
-            status_code=404, 
-            detail=f"未找到课程 {body.course_id} 的Agent"
-        )
-    
-    # 生成任务ID
+        raise HTTPException(status_code=404, detail=f"未找到课程 {body.course_id} 的Agent")
+
+    # 解析用户身份
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header.startswith("Bearer "):
+        token = auth_header.replace("Bearer ", "", 1)
+        payload = auth_service.decode_access_token(token)
+        user_id = int(payload["sub"])
+    else:
+        raise HTTPException(status_code=401, detail="缺少认证信息")
+
+    session = _resolve_or_create_session(
+        course_code=body.course_id,
+        user_id=user_id,
+        session_code=body.session_id,
+    )
+
     task_id = str(uuid.uuid4())
-    
-    # 添加后台任务
     background_tasks.add_task(
         agent_manager.process_async_task,
         task_id=task_id,
         course_id=body.course_id,
+        session_id=session["id"],
         question=body.question,
-        history=body.history
     )
-    
-    return AsyncTaskResponse(
-        task_id=task_id,
-        status="processing"
-    )
+
+    return AsyncTaskResponse(task_id=task_id, status="processing")
 
 
 @router.get("/task/{task_id}", summary="查询异步任务结果")
@@ -229,15 +231,11 @@ async def get_task_result(request: Request, task_id: str):
     """查询异步问答任务的结果"""
     agent_manager = request.app.state.agent_manager
     result = await agent_manager.get_task_result(task_id)
-    
+
     if result is None:
         return {"task_id": task_id, "status": "processing"}
-    
-    return {
-        "task_id": task_id,
-        "status": "completed",
-        "result": result
-    }
+
+    return {"task_id": task_id, "status": "completed", "result": result}
 
 
 # ============================================
@@ -293,7 +291,8 @@ async def get_course_detail(
     if not course:
         raise HTTPException(status_code=404, detail="课程不存在")
     materials = course_service.list_course_materials(course["id"])
-    return {"course": course, "materials": materials}
+    has_question_bank = question_bank_service.has_bank(course["id"])
+    return {"course": {**dict(course), "has_question_bank": has_question_bank}, "materials": materials}
 
 
 @router.put("/courses/{course_id}", summary="更新课程信息")
@@ -361,13 +360,13 @@ async def upload_course_material(
     request: Request,
     course_id: str,
     course_name: str = Form(...),
-    files: List[UploadFile] = File(..., description="PDF教材文件"),
+    files: List[UploadFile] = File(..., description="教材文件（支持 PDF / TXT / MD）"),
     current_user: dict = Depends(require_roles(["teacher", "admin"])),
 ):
     """
-    上传课程教材PDF文件
-    
-    - 支持批量上传多个PDF
+    上传课程教材文件
+
+    - 支持批量上传多个文件（PDF / TXT / MD）
     - 上传后会自动处理并建立知识库
     """
     agent_manager = request.app.state.agent_manager
@@ -377,29 +376,32 @@ async def upload_course_material(
         raise HTTPException(status_code=404, detail="课程不存在")
     _ensure_can_modify_course(course, current_user)
 
-    # 验证文件类型
+    # 验证文件类型（数据驱动，从配置读取允许的扩展名）
+    allowed = {e.lower() for e in settings.supported_material_extensions}
     for file in files:
-        if not file.filename.lower().endswith('.pdf'):
+        ext = os.path.splitext(file.filename)[1].lower()
+        if ext not in allowed:
             raise HTTPException(
-                status_code=400, 
-                detail=f"文件 {file.filename} 不是PDF格式"
+                status_code=400,
+                detail=f"文件 {file.filename} 格式不受支持（允许：{sorted(allowed)}）",
             )
-    
+
     try:
-        # 处理上传的文件
         result = await agent_manager.add_course_materials(
             course_id=course_id,
             course_name=course_name,
             files=files
         )
-        
+
         return {
             "message": "教材上传成功",
             "course_id": course_id,
             "processed_files": result["processed_files"],
             "total_chunks": result["total_chunks"]
         }
-        
+
+    except UnsupportedFileTypeError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"处理教材时发生错误: {str(e)}")
 
@@ -418,6 +420,7 @@ async def list_course_materials(
 
 @router.delete("/courses/{course_id}/materials/{material_id}", summary="删除课程教材记录")
 async def delete_course_material(
+    request: Request,
     course_id: str,
     material_id: int,
     current_user: dict = Depends(require_roles(["teacher", "admin"])),
@@ -432,6 +435,13 @@ async def delete_course_material(
         raise HTTPException(status_code=404, detail="教材记录不存在")
     if os.path.exists(material["file_path"]):
         os.remove(material["file_path"])
+
+    # 同步清除向量数据库中该教材的分块
+    agent_manager = request.app.state.agent_manager
+    agent = agent_manager.agents.get(course_id)
+    if agent:
+        await agent.delete_material_from_knowledge_base(material["file_name"])
+
     return {"message": "教材记录已删除"}
 
 
@@ -452,7 +462,7 @@ async def delete_course(
     success = await agent_manager.remove_course(course_id)
     if not success:
         raise HTTPException(status_code=404, detail=f"课程 {course_id} 不存在")
-    
+
     return {"message": f"课程 {course_id} 已删除"}
 
 
@@ -467,17 +477,17 @@ async def system_info(
 ):
     """获取系统运行信息"""
     agent_manager = request.app.state.agent_manager
-    
+
     db = course_service.db.conn
     user_count = db.execute("SELECT COUNT(1) AS cnt FROM users").fetchone()["cnt"]
     session_count = db.execute("SELECT COUNT(1) AS cnt FROM chat_sessions").fetchone()["cnt"]
-    message_count = db.execute("SELECT COUNT(1) AS cnt FROM chat_messages").fetchone()["cnt"]
+    block_count = db.execute("SELECT COUNT(1) AS cnt FROM context_blocks").fetchone()["cnt"]
 
     return {
         "total_courses": len(await agent_manager.list_courses()),
         "total_users": user_count,
         "total_sessions": session_count,
-        "total_messages": message_count,
+        "total_blocks": block_count,
         "llm_provider": agent_manager.llm_provider,
         "vector_db_type": agent_manager.vector_db_type,
         "status": "running"
@@ -495,13 +505,13 @@ async def create_session(
         raise HTTPException(status_code=404, detail="课程不存在")
 
     base_title = body.title or settings.new_session_title_prefix
-    session = session_service.create_session(
+    sess = session_service.create_session(
         course_id=course["id"],
         user_id=current_user["id"],
         title=base_title,
         is_default=False,
     )
-    return {"session": session}
+    return {"session": sess}
 
 
 @router.get("/courses/{course_id}/sessions", summary="获取课程会话列表")
@@ -517,26 +527,79 @@ async def list_course_sessions(
     return {"default_session_id": default_session["session_code"], "sessions": sessions}
 
 
-@router.get("/sessions/{session_id}", summary="获取会话详情与消息")
+@router.get("/sessions/{session_id}", summary="获取会话详情与 context blocks")
 async def get_session_detail(
+    request: Request,
     session_id: str,
     current_user: dict = Depends(require_roles(["student", "teacher", "admin"])),
 ):
-    session = session_service.get_session_with_messages(session_id, user_id=current_user["id"])
-    if not session:
+    """
+    获取会话详情及全部 context blocks。
+    blocks 已反序列化为完整 dict（含 payload 展开），若反序列化有警告则附在 warnings 字段。
+    """
+    agent_manager = request.app.state.agent_manager
+
+    sess = session_service.get_session_by_code(session_id, user_id=current_user["id"])
+    if not sess:
         raise HTTPException(status_code=404, detail="会话不存在")
-    return {"session": session}
+
+    # 通过对应课程的 agent 拿到 ContextManager（确保已初始化），否则直接从 DB 加载
+    course_code = None
+    course_row = course_service.get_course_by_id(sess["course_id"])
+    if course_row:
+        course_code = course_row.get("course_code")
+
+    deser_warnings: list = []
+    blocks_data: list = []
+
+    if course_code:
+        agent = await agent_manager.get_agent(course_code)
+        if agent:
+            mgr = agent.context_manager
+            mgr.reload(sess["id"])
+            blocks_data = mgr.to_response_blocks(sess["id"])
+            deser_warnings = mgr.flush_warnings(sess["id"])
+
+    if not blocks_data:
+        # fallback：直接从 DB 读原始 row 并反序列化
+        from app.agents.context.blocks import ContextBlock
+        import warnings
+        from app.agents.context.errors import BlockDeserializationWarning
+
+        rows = session_service.list_blocks(sess["id"])
+        for row in rows:
+            with warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always", BlockDeserializationWarning)
+                block = ContextBlock.from_row(row)
+            for w in caught:
+                deser_warnings.append(str(w.message))
+            blocks_data.append(block.to_dict())
+
+    return {"session": sess, "blocks": blocks_data, "warnings": deser_warnings}
 
 
 @router.post("/sessions/{session_id}/reset", summary="重置会话上下文")
 async def reset_session(
+    request: Request,
     session_id: str,
     current_user: dict = Depends(require_roles(["student", "teacher", "admin"])),
 ):
-    session = session_service.get_session_by_code(session_id, user_id=current_user["id"])
-    if not session:
+    agent_manager = request.app.state.agent_manager
+    sess = session_service.get_session_by_code(session_id, user_id=current_user["id"])
+    if not sess:
         raise HTTPException(status_code=404, detail="会话不存在")
-    session_service.reset_session_messages(session["id"])
+
+    # 同步清空内存中的 ContextManager（如存在）
+    course_row = course_service.get_course_by_id(sess["course_id"])
+    if course_row:
+        agent = await agent_manager.get_agent(course_row.get("course_code", ""))
+        if agent:
+            # ContextManager.clear 会同时清理内存 Context + 调用持久层 clear
+            agent.context_manager.clear(sess["id"])
+            return {"message": "会话上下文已重置", "session_id": session_id}
+
+    # fallback：直接操作 DB（对应 agent 未加载的情况）
+    session_service.clear_blocks(sess["id"])
     return {"message": "会话上下文已重置", "session_id": session_id}
 
 
@@ -545,10 +608,10 @@ async def delete_session(
     session_id: str,
     current_user: dict = Depends(require_roles(["student", "teacher", "admin"])),
 ):
-    session = session_service.get_session_by_code(session_id, user_id=current_user["id"])
-    if not session:
+    sess = session_service.get_session_by_code(session_id, user_id=current_user["id"])
+    if not sess:
         raise HTTPException(status_code=404, detail="会话不存在")
-    success = session_service.delete_session(session["id"], user_id=current_user["id"])
+    success = session_service.delete_session(sess["id"], user_id=current_user["id"])
     if not success:
         raise HTTPException(status_code=400, detail="删除会话失败")
     return {"message": "会话已删除"}
@@ -602,20 +665,19 @@ async def debug_list_vector_collections(
     _: dict = Depends(require_roles(["admin"])),
 ):
     """列出向量数据库中所有 collection 及其文档数量，供 admin 调试 RAG 效果使用。"""
-    from app.agents.course_agent import VECTOR_COLLECTION_COURSE_PREFIX
-
     agent_manager = request.app.state.agent_manager
     vector_store = agent_manager.vector_store
 
     collection_names = await vector_store.list_collections()
 
+    course_prefix = settings.vector_collection_course_prefix
     result: List[VectorCollectionInfo] = []
     for name in collection_names:
         doc_count = await vector_store.get_document_count(name)
         course_id: Optional[str] = None
         course_name: Optional[str] = None
-        if name.startswith(VECTOR_COLLECTION_COURSE_PREFIX):
-            course_id = name[len(VECTOR_COLLECTION_COURSE_PREFIX):]
+        if name.startswith(course_prefix):
+            course_id = name[len(course_prefix):]
             record = course_service.get_course_by_code(course_id)
             if record:
                 course_name = record.get("course_name")
@@ -674,5 +736,4 @@ async def debug_query_vector(
 
 if __name__ == "__main__":
     # Test api
-    
     pass

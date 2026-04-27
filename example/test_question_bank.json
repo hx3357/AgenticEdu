@@ -1,0 +1,2538 @@
+{
+  "sets": [
+    {
+      "title": "计算机组成原理题库",
+      "description": "包含选择题、简答题和分析与计算题",
+      "questions": [
+        {
+          "id": "q_c1_01",
+          "type": "choice",
+          "stem": "完整的计算机系统应包括______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "运算器、存储器和控制器"
+            },
+            {
+              "id": "B",
+              "text": "外部设备和主机"
+            },
+            {
+              "id": "C",
+              "text": "主机和实用程序"
+            },
+            {
+              "id": "D",
+              "text": "配套的硬件设备和软件系统"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_02",
+          "type": "choice",
+          "stem": "计算机系统中的存储器系统是指______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "RAM存储器"
+            },
+            {
+              "id": "B",
+              "text": "ROM存储器"
+            },
+            {
+              "id": "C",
+              "text": "主存储器"
+            },
+            {
+              "id": "D",
+              "text": "主存储器和外存储器"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_03",
+          "type": "choice",
+          "stem": "冯·诺依曼机工作方式的基本特点是______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "多指令流单数据流"
+            },
+            {
+              "id": "B",
+              "text": "按地址访问并顺序执行指令"
+            },
+            {
+              "id": "C",
+              "text": "堆栈操作"
+            },
+            {
+              "id": "D",
+              "text": "存储器按内部选择地址"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_04",
+          "type": "choice",
+          "stem": "下列说法中不正确的是______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "任何可以由软件实现的操作也可以由硬件来实现"
+            },
+            {
+              "id": "B",
+              "text": "固件就功能而言类似于软件，而从形态来说又类似于硬件"
+            },
+            {
+              "id": "C",
+              "text": "在计算机系统的层次结构中，微程序级属于硬件级，其他四级都是软件级"
+            },
+            {
+              "id": "D",
+              "text": "面向高级语言的机器是完全可以实现的"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_05",
+          "type": "choice",
+          "stem": "在下列数中最小的数为______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "(101001)2"
+            },
+            {
+              "id": "B",
+              "text": "(52)8"
+            },
+            {
+              "id": "C",
+              "text": "(101001)BCD"
+            },
+            {
+              "id": "D",
+              "text": "(233)16"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_06",
+          "type": "choice",
+          "stem": "在下列数中最大的数为______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "(10010101)2"
+            },
+            {
+              "id": "B",
+              "text": "(227)8"
+            },
+            {
+              "id": "C",
+              "text": "(143)5"
+            },
+            {
+              "id": "D",
+              "text": "(96)16"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_07",
+          "type": "choice",
+          "stem": "在机器中，______的零的表示形式是唯一的。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "原码"
+            },
+            {
+              "id": "B",
+              "text": "补码"
+            },
+            {
+              "id": "C",
+              "text": "反码"
+            },
+            {
+              "id": "D",
+              "text": "原码和反码"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_09_1",
+          "type": "choice",
+          "stem": "针对8位二进制数，下列说法中正确的是______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "–127的补码为10000000"
+            },
+            {
+              "id": "B",
+              "text": "–127的反码等于0的移码B"
+            },
+            {
+              "id": "C",
+              "text": "+1的移码等于–127的反码"
+            },
+            {
+              "id": "D",
+              "text": "0的补码等于–1的反码"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_09_2",
+          "type": "choice",
+          "stem": "一个8位二进制整数采用补码表示，且由3个“1”和5个“0”组成，则最小值为______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "–127"
+            },
+            {
+              "id": "B",
+              "text": "–32"
+            },
+            {
+              "id": "C",
+              "text": "–125"
+            },
+            {
+              "id": "D",
+              "text": "–3"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_10",
+          "type": "choice",
+          "stem": "计算机系统中采用补码运算的目的是为了______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "与手工运算方式保持一致"
+            },
+            {
+              "id": "B",
+              "text": "提高运算速度"
+            },
+            {
+              "id": "C",
+              "text": "简化计算机的设计"
+            },
+            {
+              "id": "D",
+              "text": "提高运算的精度"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_11",
+          "type": "choice",
+          "stem": "若某数x的真值为–0.1010，在计算机中该数表示为1.0110，则该数所用的编码方法是______码。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "原"
+            },
+            {
+              "id": "B",
+              "text": "补"
+            },
+            {
+              "id": "C",
+              "text": "反"
+            },
+            {
+              "id": "D",
+              "text": "移"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_12",
+          "type": "choice",
+          "stem": "长度相同但格式不同的2种浮点数，假定前者阶段长、尾数短，后者阶段短、尾数长，其他规定均相同,则它们可表示的数的范围和精度为______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "两者可表示的数的范围和精度相同"
+            },
+            {
+              "id": "B",
+              "text": "前者可表示的数的范围大但精度低"
+            },
+            {
+              "id": "C",
+              "text": "后者可表示的数的范围大且精度高"
+            },
+            {
+              "id": "D",
+              "text": "前者可表示的数的范围大且精度高"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_13",
+          "type": "choice",
+          "stem": "某机字长32位，采用定点小数表示，符号位为1位，尾数为31位，则可表示的最大正小数为______，最小负小数为______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "+(231–1)"
+            },
+            {
+              "id": "B",
+              "text": "–(1–2-32)"
+            },
+            {
+              "id": "C",
+              "text": "+(1–2-31)≈+1"
+            },
+            {
+              "id": "D",
+              "text": "–(1–2-31)≈–1"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_14",
+          "type": "choice",
+          "stem": "运算器虽有许多部件组成，但核心部分是______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "数据总线"
+            },
+            {
+              "id": "B",
+              "text": "算数逻辑运算单元"
+            },
+            {
+              "id": "C",
+              "text": "多路开关"
+            },
+            {
+              "id": "D",
+              "text": "通用寄存器"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_15",
+          "type": "choice",
+          "stem": "在定点二进制运算器中，减法运算一般通过______来实现。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "原码运算的二进制减法器"
+            },
+            {
+              "id": "B",
+              "text": "补码运算的二进制减法器"
+            },
+            {
+              "id": "C",
+              "text": "补码运算的十进制加法器"
+            },
+            {
+              "id": "D",
+              "text": "补码运算的二进制加法器"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_16",
+          "type": "choice",
+          "stem": "在定点运算器中，无论采用双符号位还是单符号位，必须有______，它一般用______来实现。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "译码电路，与非门"
+            },
+            {
+              "id": "B",
+              "text": "编码电路，或非门"
+            },
+            {
+              "id": "C",
+              "text": "溢出判断电路，异或门"
+            },
+            {
+              "id": "D",
+              "text": "移位电路，与或非门"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_17",
+          "type": "choice",
+          "stem": "下列说法中正确的是______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "采用变形补码进行加减运算可以避免溢出"
+            },
+            {
+              "id": "B",
+              "text": "只有定点数运算才有可能溢出，浮点数运算不会产生溢出"
+            },
+            {
+              "id": "C",
+              "text": "只有带符号数的运算才有可能产生溢出"
+            },
+            {
+              "id": "D",
+              "text": "将两个正数相加有可能产生溢出"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_18",
+          "type": "choice",
+          "stem": "在定点数运算中产生溢出的原因是______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "运算过程中最高位产生了进位或借位"
+            },
+            {
+              "id": "B",
+              "text": "参加运算的操作数超过了机器的表示范围"
+            },
+            {
+              "id": "C",
+              "text": "运算的结果的操作数超过了机器的表示范围"
+            },
+            {
+              "id": "D",
+              "text": "寄存器的位数太少，不得不舍弃最低有效位"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_19",
+          "type": "choice",
+          "stem": "下溢指的是______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "运算结果的绝对值小于机器所能表示的最小绝对值"
+            },
+            {
+              "id": "B",
+              "text": "运算的结果小于机器所能表示的最小负数"
+            },
+            {
+              "id": "C",
+              "text": "运算的结果小于机器所能表示的最小正数"
+            },
+            {
+              "id": "D",
+              "text": "运算结果的最低有效位产生的错误"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_20",
+          "type": "choice",
+          "stem": "存储单元是指________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "存放一个二进制信息位的存储元"
+            },
+            {
+              "id": "B",
+              "text": "存放一个机器字的所有存储元集合"
+            },
+            {
+              "id": "C",
+              "text": "存放一个字节的所有存储元集合"
+            },
+            {
+              "id": "D",
+              "text": "存放两个字节的所有存储元集合"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_21",
+          "type": "choice",
+          "stem": "和外存储器相比，内存储器的特点是________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "容量大、速度快、成本低"
+            },
+            {
+              "id": "B",
+              "text": "容量大、速度慢、成本高"
+            },
+            {
+              "id": "C",
+              "text": "容量小、速度快、成本高"
+            },
+            {
+              "id": "D",
+              "text": "容量小、速度快、成本低"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_22",
+          "type": "choice",
+          "stem": "某计算机字长16位，存储器容量64KB，若按字编址，那么它的寻址范围是________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "64K"
+            },
+            {
+              "id": "B",
+              "text": "32K"
+            },
+            {
+              "id": "C",
+              "text": "64KB"
+            },
+            {
+              "id": "D",
+              "text": "32KB"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_23",
+          "type": "choice",
+          "stem": "某DRAM芯片，其存储容量为512K×8位，该芯片的地址线和数据线数目为_______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "8，512"
+            },
+            {
+              "id": "B",
+              "text": "512，8"
+            },
+            {
+              "id": "C",
+              "text": "18，8"
+            },
+            {
+              "id": "D",
+              "text": "19，8"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_24",
+          "type": "choice",
+          "stem": "某计算机字长32位，其存储容量为4MB，若按字编址，它的寻址范围是________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "1M"
+            },
+            {
+              "id": "B",
+              "text": "4MB"
+            },
+            {
+              "id": "C",
+              "text": "4M"
+            },
+            {
+              "id": "D",
+              "text": "1MB"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_25",
+          "type": "choice",
+          "stem": "主存储器和CPU之间增加Cache的目的是________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "解决CPU和主存之间的速度匹配问题"
+            },
+            {
+              "id": "B",
+              "text": "扩大主存储器的容量"
+            },
+            {
+              "id": "C",
+              "text": "扩大CPU中通用寄存器的数量"
+            },
+            {
+              "id": "D",
+              "text": "既扩大主存容量又扩大CPU通用寄存器数量"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_26",
+          "type": "choice",
+          "stem": "EPROM是指________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "只读存储器"
+            },
+            {
+              "id": "B",
+              "text": "随机存储器"
+            },
+            {
+              "id": "C",
+              "text": "可编程只读存储器"
+            },
+            {
+              "id": "D",
+              "text": "可擦写可编程只读存储器"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_27",
+          "type": "choice",
+          "stem": "寄存器间接寻址方式中，操作数处在__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "通用寄存器"
+            },
+            {
+              "id": "B",
+              "text": "内存单元"
+            },
+            {
+              "id": "C",
+              "text": "程序计数器"
+            },
+            {
+              "id": "D",
+              "text": "堆栈"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_28",
+          "type": "choice",
+          "stem": "扩展操作码是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "操作码字段外辅助操作字段的代码"
+            },
+            {
+              "id": "B",
+              "text": "操作码字段中用来进行指令分类的代码"
+            },
+            {
+              "id": "C",
+              "text": "指令格式中的操作码"
+            },
+            {
+              "id": "D",
+              "text": "一种指令优化技术，不同地址数指令可以具有不同的操作码长度"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_29",
+          "type": "choice",
+          "stem": "指令系统中采用不同寻址方式的目的主要是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "实现存储程序和程序控制"
+            },
+            {
+              "id": "B",
+              "text": "缩短指令长度、扩大寻址空间、提高编程灵活性"
+            },
+            {
+              "id": "C",
+              "text": "可以直接访问外存"
+            },
+            {
+              "id": "D",
+              "text": "提供扩展操作码的可能并降低指令译码难度"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_30",
+          "type": "choice",
+          "stem": "单地址指令中为了完成两个数的算术运算，除地址码指明的一个操作数外，另一个数常采用__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "堆栈寻址模式"
+            },
+            {
+              "id": "B",
+              "text": "立即寻址方式"
+            },
+            {
+              "id": "C",
+              "text": "隐含寻址方式"
+            },
+            {
+              "id": "D",
+              "text": "间接寻址方式"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_31",
+          "type": "choice",
+          "stem": "对某个寄存器中操作数的寻址方式称为__________寻址。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "直接"
+            },
+            {
+              "id": "B",
+              "text": "间接"
+            },
+            {
+              "id": "C",
+              "text": "寄存器"
+            },
+            {
+              "id": "D",
+              "text": "寄存器间接"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_32",
+          "type": "choice",
+          "stem": "寄存器间接寻址方式中，操作数处在__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "通用寄存器"
+            },
+            {
+              "id": "B",
+              "text": "主存单元"
+            },
+            {
+              "id": "C",
+              "text": "程序计数器"
+            },
+            {
+              "id": "D",
+              "text": "堆栈"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_33",
+          "type": "choice",
+          "stem": "变址寻址方式中，操作数的有效地址等于__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "基值寄存器内容加上形式地址(位移量)"
+            },
+            {
+              "id": "B",
+              "text": "堆栈指示器内容加上形式地址"
+            },
+            {
+              "id": "C",
+              "text": "变址寄存器内容加上形式地址"
+            },
+            {
+              "id": "D",
+              "text": "程序计数器内容加上形式地址"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_34",
+          "type": "choice",
+          "stem": "程序控制类指令的功能是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "进行算术运算和逻辑运算"
+            },
+            {
+              "id": "B",
+              "text": "进行主存与CPU之间的数据传送"
+            },
+            {
+              "id": "C",
+              "text": "进行CPU和I/O设备之间的数据传送"
+            },
+            {
+              "id": "D",
+              "text": "改变程序执行的顺序"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_35",
+          "type": "choice",
+          "stem": "同步控制方式是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "只适用于CPU控制的方式"
+            },
+            {
+              "id": "B",
+              "text": "只适用于外设控制的方式"
+            },
+            {
+              "id": "C",
+              "text": "由统一时序信号控制的方式"
+            },
+            {
+              "id": "D",
+              "text": "所有指令执行时间都相同的方式"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_36",
+          "type": "choice",
+          "stem": "异步控制方式常用于__________作为其主要控制方式。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "在单总线结构计算机中访问主存与外设时"
+            },
+            {
+              "id": "B",
+              "text": "微型机的CPU控制中"
+            },
+            {
+              "id": "C",
+              "text": "组合逻辑控制的CPU中"
+            },
+            {
+              "id": "D",
+              "text": "微程序控制器中"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_37",
+          "type": "choice",
+          "stem": "在一个微周期中__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "只能执行一个微操作"
+            },
+            {
+              "id": "B",
+              "text": "能执行多个微操作，但它们一定是并行操作的"
+            },
+            {
+              "id": "C",
+              "text": "能顺序执行多个微操作"
+            },
+            {
+              "id": "D",
+              "text": "只能执行相斥性的操作"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_38",
+          "type": "choice",
+          "stem": "指令周期是指__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "CPU从主存取出一条指令的时间"
+            },
+            {
+              "id": "B",
+              "text": "CPU执行一条指令的时间"
+            },
+            {
+              "id": "C",
+              "text": "CPU从主存取出一条指令加上执行这条指令的时间"
+            },
+            {
+              "id": "D",
+              "text": "时钟周期时间"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_39",
+          "type": "choice",
+          "stem": "在CPU中跟踪指令后继地址的寄存器是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "主存地址寄存器"
+            },
+            {
+              "id": "B",
+              "text": "程序计数器"
+            },
+            {
+              "id": "C",
+              "text": "指令寄存器"
+            },
+            {
+              "id": "D",
+              "text": "状态寄存器"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_40",
+          "type": "choice",
+          "stem": "中央处理器是指__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "运算器"
+            },
+            {
+              "id": "B",
+              "text": "控制器"
+            },
+            {
+              "id": "C",
+              "text": "运算器和控制器"
+            },
+            {
+              "id": "D",
+              "text": "运算器、控制器和主存储器"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_41",
+          "type": "choice",
+          "stem": "计算机操作的最小时间单位是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "时钟周期"
+            },
+            {
+              "id": "B",
+              "text": "指令周期"
+            },
+            {
+              "id": "C",
+              "text": "CPU周期"
+            },
+            {
+              "id": "D",
+              "text": "外围设备"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_42",
+          "type": "choice",
+          "stem": "微程序控制器中，机器指令与微指令的关系是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "每一条机器指令由一条微指令来执行"
+            },
+            {
+              "id": "B",
+              "text": "每一条机器指令由一段用微指令编成的微程序来解释执行"
+            },
+            {
+              "id": "C",
+              "text": "一段机器指令组成的程序可由一条微指令来执行"
+            },
+            {
+              "id": "D",
+              "text": "一条微指令由若干条机器指令组成"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_43",
+          "type": "choice",
+          "stem": "为了确定下一条微指令的地址，通常采用断定方式，其基本思想是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "用程序计数器PC来产生后继续微指令地址"
+            },
+            {
+              "id": "B",
+              "text": "用微程序计数器μPC来产生后继微指令地址"
+            },
+            {
+              "id": "C",
+              "text": "通过微指令控制字段由设计者指定或者由设计者指定的判别字段控制产生后继微指令地址"
+            },
+            {
+              "id": "D",
+              "text": "通过指令中指令一个专门字段来控制产生后继微指令地址"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_44",
+          "type": "choice",
+          "stem": "就微命令的编码方式而言，若微操作命令的个数已确定，则__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "直接表示法比编码表示法的微指令字长短"
+            },
+            {
+              "id": "B",
+              "text": "编码表示法比直接表示法的微指令字长短"
+            },
+            {
+              "id": "C",
+              "text": "编码表示法与直接表示法的微指令字长相等"
+            },
+            {
+              "id": "D",
+              "text": "编码表示法与直接表示法的微指令字长大小关系不确定"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_45",
+          "type": "choice",
+          "stem": "下列说法中正确的是__________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "微程序控制方式和硬布线控制方式相比较，前者可以使指令的执行速度更快"
+            },
+            {
+              "id": "B",
+              "text": "若采用微程序控制方式，则可用μPC取代PC"
+            },
+            {
+              "id": "C",
+              "text": "控制存储器可以用掩模ROM、EPROM或闪速存储器实现"
+            },
+            {
+              "id": "D",
+              "text": "指令周期也称为CPU周期"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_46",
+          "type": "choice",
+          "stem": "系统总线中地址线的功用是 。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "用于选择主存单元"
+            },
+            {
+              "id": "B",
+              "text": "用于选择进行信息传输的设备"
+            },
+            {
+              "id": "C",
+              "text": "用于指定主存单元和I/O设备接口电路的地址"
+            },
+            {
+              "id": "D",
+              "text": "用于传送主存物理地址和逻辑地址"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_47",
+          "type": "choice",
+          "stem": "数据总线的宽度由总线的 定义。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "物理特性"
+            },
+            {
+              "id": "B",
+              "text": "功能特性"
+            },
+            {
+              "id": "C",
+              "text": "电气特性"
+            },
+            {
+              "id": "D",
+              "text": "时间特性"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_48",
+          "type": "choice",
+          "stem": "在单机系统中，多总线结构的计算机的总线系统一般由 组成。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "系统总线、内存总线和I/O总线"
+            },
+            {
+              "id": "B",
+              "text": "数据总线、地址总线和控制总线"
+            },
+            {
+              "id": "C",
+              "text": "内部总线、系统总线和I/O总线"
+            },
+            {
+              "id": "D",
+              "text": "ISA总线、VESA总线和PCI总线"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_49",
+          "type": "choice",
+          "stem": "下列陈述中不正确的是 。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "总线结构传送方式可以提高数据的传输速度"
+            },
+            {
+              "id": "B",
+              "text": "与独立请求方式相比，链式查询方式对电路的故障更敏感"
+            },
+            {
+              "id": "C",
+              "text": "PCI总线采用同步时序协议和集中式仲裁策略"
+            },
+            {
+              "id": "D",
+              "text": "总线的带宽即总线本身所能达到的最高传输速率"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_50",
+          "type": "choice",
+          "stem": "中断发生时，由硬件更新程序计数器PC，而不是由软件完成，主要是为了________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "能进入中断处理程序并正确返回源程序"
+            },
+            {
+              "id": "B",
+              "text": "节省内容"
+            },
+            {
+              "id": "C",
+              "text": "提高处理机的速度"
+            },
+            {
+              "id": "D",
+              "text": "使中断处理程序易于编址，不易出错"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_51",
+          "type": "choice",
+          "stem": "在I/O设备、数据通道、时钟和软件这4项中，可能成为中断源的是________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "I/O设备"
+            },
+            {
+              "id": "B",
+              "text": "I/O设备和数据通道"
+            },
+            {
+              "id": "C",
+              "text": "I/O设备、数据通道和时钟"
+            },
+            {
+              "id": "D",
+              "text": "I/O设备、数据通道、时钟和软件"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_52",
+          "type": "choice",
+          "stem": "单级中断与多级中断的区别是________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "单级中断只能实现单中断，而多级中断可以实现多重中断"
+            },
+            {
+              "id": "B",
+              "text": "单级中断的硬件结构是一维中断，而多级中断的硬件结构是二维中断"
+            },
+            {
+              "id": "C",
+              "text": "单级中断处理机只通过一根外部中断请求线接到它的外部设备系统；而多级中断，每一个I/O设备都有一根专用的外部中断请求线"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_53",
+          "type": "choice",
+          "stem": "在单级中断系统中，CPU一旦响应中断，则立即关闭________标志，以防止本次中断服务结束前同级的其他中断源产生另一次中断进行干扰。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "中断允许"
+            },
+            {
+              "id": "B",
+              "text": "中断请求"
+            },
+            {
+              "id": "C",
+              "text": "中断屏蔽"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_54",
+          "type": "choice",
+          "stem": "为了便于实现多级中断，保存现场信息最有效的方法是采用________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "通用寄存器"
+            },
+            {
+              "id": "B",
+              "text": "堆栈"
+            },
+            {
+              "id": "C",
+              "text": "储存器"
+            },
+            {
+              "id": "D",
+              "text": "外存"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c1_55",
+          "type": "choice",
+          "stem": "为实现CPU与外部设备并行工作，必须引入的基础硬件是________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "缓冲器"
+            },
+            {
+              "id": "B",
+              "text": "通道"
+            },
+            {
+              "id": "C",
+              "text": "时钟"
+            },
+            {
+              "id": "D",
+              "text": "相联寄存器"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_56",
+          "type": "choice",
+          "stem": "中断允许触发器用来________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "表示外设是否提出了中断请求"
+            },
+            {
+              "id": "B",
+              "text": "CPU是否响应了中断请求"
+            },
+            {
+              "id": "C",
+              "text": "CPU是否在进行中断处理"
+            },
+            {
+              "id": "D",
+              "text": "开放或关闭可屏蔽硬中断"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_57",
+          "type": "choice",
+          "stem": "采用DMA方式传递数据时，每传送一个数据就要占用一个________时间。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "指令周期"
+            },
+            {
+              "id": "B",
+              "text": "机器周期"
+            },
+            {
+              "id": "C",
+              "text": "存储周期"
+            },
+            {
+              "id": "D",
+              "text": "总线周期"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_58",
+          "type": "choice",
+          "stem": "周期挪用方式常用于________方式的输入/输出中。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "DMA"
+            },
+            {
+              "id": "B",
+              "text": "中断"
+            },
+            {
+              "id": "C",
+              "text": "程序传送"
+            },
+            {
+              "id": "D",
+              "text": "通道"
+            }
+          ],
+          "correct_option_ids": [
+            "A"
+          ]
+        },
+        {
+          "id": "q_c1_59",
+          "type": "choice",
+          "stem": "通道是重要的I/O方式，其中适合连接大量终端及打印机的通道是________。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "数组多路通道"
+            },
+            {
+              "id": "B",
+              "text": "选择通道"
+            },
+            {
+              "id": "C",
+              "text": "字节多路通道"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_60",
+          "type": "choice",
+          "stem": "磁表面存储器不具备的特点是______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "存储密度高"
+            },
+            {
+              "id": "B",
+              "text": "可脱机保存"
+            },
+            {
+              "id": "C",
+              "text": "速度快"
+            },
+            {
+              "id": "D",
+              "text": "容量大"
+            }
+          ],
+          "correct_option_ids": [
+            "C"
+          ]
+        },
+        {
+          "id": "q_c1_61",
+          "type": "choice",
+          "stem": "计算机的外部设备是指______。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "输入/输出设备"
+            },
+            {
+              "id": "B",
+              "text": "外存设备"
+            },
+            {
+              "id": "C",
+              "text": "远程通信设备"
+            },
+            {
+              "id": "D",
+              "text": "除了CPU和内存以外的其他设备"
+            }
+          ],
+          "correct_option_ids": [
+            "D"
+          ]
+        },
+        {
+          "id": "q_c1_62",
+          "type": "choice",
+          "stem": "在微型机系统中外部设备通过______与主板的系统总线相连接。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "options": [
+            {
+              "id": "A",
+              "text": "累加器"
+            },
+            {
+              "id": "B",
+              "text": "设备控制器"
+            },
+            {
+              "id": "C",
+              "text": "计数器"
+            },
+            {
+              "id": "D",
+              "text": "寄存"
+            }
+          ],
+          "correct_option_ids": [
+            "B"
+          ]
+        },
+        {
+          "id": "q_c2_01",
+          "type": "short_answer",
+          "stem": "冯·诺依曼型计算机的基本特点是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：冯•诺依曼原理的基本思想是：\n• 采用二进制形式表示数据和指令。指令由操作码和地址码组成。\n• 将程序和数据存放在存储器中，使计算机在工作时从存储器取出指令加以执行，自动完成计算任务。这就是“存储程序”和“程序控制”（简称存储程序控制）的概念。\n• 指令的执行是顺序的，即一般按照指令在存储器中存放的顺序执行，程序分支由转移指令实现。\n• 计算机由存储器、运算器、控制器、输入设备和输出设备五大基本部件组成，并规定了5部分的基本功能。\n冯•诺依曼型计算机的基本特点也可以用“存储程序”和“程序控制”来高度概括。"
+        },
+        {
+          "id": "q_c2_02",
+          "type": "short_answer",
+          "stem": "计算机硬件有哪些部件，各部件的作用是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：计算机的硬件系统由有形的电子器件等构成的，它包括运算器、存储器、控制器、输入输出设备及总线系统组成。而总线分为数据总线、地址总线、控制总线，其结构有单总线结构、双总线结构及多总线结构。存储器（Memory）是用来存放数据和程序的部件；运算器是对信息进行运算处理的部件；控制器是整个计算机的控制核心。它的主要功能是读取指令、翻译指令代码、并向计算机各部分发出控制信号，以便执行指令；输入设备能将数据和程序变换成计算机内部所能识别和接受的信息方式，并顺序地把它们送入存储器中；输出设备将计算机处理的结果以人们能接受的或其它机器能接受的形式送出。"
+        },
+        {
+          "id": "q_c2_03",
+          "type": "short_answer",
+          "stem": "什么是总线？以总线组成计算机有哪几种组成结构？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：总线（Bus）就是计算机中用于传送信息的公用通道，是为多个部件服务的一组信息传送连接线。按照总线的连接方式，计算机组成结构可以分为单总线结构、双总线结构和多总线结构等（详细内容见第7章）。"
+        },
+        {
+          "id": "q_c2_04",
+          "type": "short_answer",
+          "stem": "什么是硬件、软件和固件？什么是软件和硬件的逻辑等价？在什么意义上软件和硬件是不等价的？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：计算机硬件（Hardware）是指构成计算机的所有实体部件的集合，通常这些部件由电路（电子元件）、机械等物理部件组成。计算机软件（Software）是指能使计算机工作的程序和程序运行时所需要的数据，以及与这些程序和数据有关的文字说明和图表资料，其中文字说明和图表资料又称为文档。固件（Firmware）是一种介于传统的软件和硬件之间的实体，功能上类似软件，但形态上又是硬件。微程序是计算机硬件和软件相结合的重要形式。\n软件和硬件的逻辑等价含义：\n（1）任何一个由软件所完成的操作也可以直接由硬件来实现\n（2）任何一条由硬件所执行的指令也能用软件来完成\n在物理意义上软件和硬件是不等价的。"
+        },
+        {
+          "id": "q_c2_05",
+          "type": "short_answer",
+          "stem": "计算机系统按程序设计语言划分为哪几个层次？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：计算机系统是一个由硬件、软件组成的多级层次结构，它通常由微程序级、一般机器级、操作系统级、汇编语言级、高级语言级组成，每一级上都能创造程序设计，且得到下级的支持。"
+        },
+        {
+          "id": "q_c2_06",
+          "type": "short_answer",
+          "stem": "解释如下概念：ALU，CPU，主机和字长。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：算术逻辑运算部件（ALU：Arithmetic Logic Unit），是运算器的核心组成，功能是完成算数和逻辑运算。“中央处理单元”（CPU：Central Processing Unit）包括运算器和控制器，是计算机的信息处理的中心部件。存储器、运算器和控制器在信息处理操作中起主要作用，是计算机硬件的主体部分，通常被称为“主机”。字长决定了计算机的运算精度、指令字长度、存储单元长度等，可以是8/16/32/64/128位（bit）等。"
+        },
+        {
+          "id": "q_c2_07",
+          "type": "short_answer",
+          "stem": "常用的计算机性能指标有哪些？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：评价计算机性能是一个复杂的问题，早期只限于字长、运算速度和存储容量3大指标。目前要考虑的因素有如下几个方面。\n(1) 主频\n主频很大程度上决定了计算机的运行速度，它的单位是兆赫兹(MHz)。\n(2) 字长\n字长决定了计算机的运算精度、指令字长度、存储单元长度等，可以是8/16/32/64/128位(bit)。\n(3) 运算速度\n衡量计算机运算速度的早期方法是每秒执行加法指令的次数，现在通常用等效速度。\n(4) 存储容量\n以字为单位的计算机常以字数乘字长来表明存储容量。\n(5) 可靠性\n系统是否运行稳定非常重要，常用平均无故障时间(MTBF)衡量。\n(6) 可维护性\n系统可维护性是指系统出了故障能否尽快恢复，可用平均修复时间(MTRF)表示，它是指从故障发生到机器修复平均所需要的时间。\n(7) 可用性\n是指计算机的使用效率。\n(8) 兼容性\n兼容是广泛的概念，是指设备或程序可以用于多种系统的性能。兼容使得机器的资源得以继承和发展，有利于计算机的推广和普及。"
+        },
+        {
+          "id": "q_c2_08",
+          "type": "short_answer",
+          "stem": "多媒体的含义是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：多媒体技术是指能够同时获取、处理 、编辑、存储和展示两个以上不同信息类型媒体的技术。计算机信息的形式可以是文字、声音、图形和图象等。"
+        },
+        {
+          "id": "q_c2_09",
+          "type": "short_answer",
+          "stem": "简单描述计算机的层次结构，说明各层次的主要特点。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：现代计算机系统是一个硬件与软件组成的综合体，可以把它看成是按功能划分的多级层次结构。\n第0级为硬件组成的实体。\n第1级是微程序级。这级的机器语言是微指令集，程序员用微指令编写的微程序一般是直接由硬件执行的。\n第2级是传统机器级。这级的机器语言是该机的指令集，程序员用机器指令编写的程序可以由微程序进行解释。\n第3级操作系统级。从操作系统的基本功能来看，一方面它要直接管理传统机器中的软硬件资源，另一方面它又是传统机器的延伸。\n第4级是汇编语言级。这级的机器语言是汇编语言，完成汇编语言翻译的程序叫做汇编程序。\n第5级是高级语言级。这级的机器语言就是各种高级语言，通常用编译程序来完成高级语言翻译工作。\n第6级是应用语言级。这一级是为了使计算机满足某种用途而专门设计的，因此这一级语言就是各种面向问题的应用语言。"
+        },
+        {
+          "id": "q_c2_10",
+          "type": "short_answer",
+          "stem": "计算机系统的主要技术指标有哪些？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "计算机系统的主要技术指标有：机器字长、数据通路宽度、主存储器容量和运算速度等。\n机器字长是指参与运算的数的基本位数，它是由加法器、寄存器的位数决定的。\n数据通路宽度是指数据总线一次所能并行传送信息的位数。\n主存储器容量是指主存储器所能存储的全部信息。\n运算速度与机器的主频、执行什么样的操作、主存储器本身的速度等许多因素有关。"
+        },
+        {
+          "id": "q_c2_11",
+          "type": "short_answer",
+          "stem": "试计算采用32×32点阵字形的一个汉字字形占多少字节？存储6763个16×16点阵以及24×24点阵字形的汉字库各需要多少存储容量？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：128B 216416B 486936B"
+        },
+        {
+          "id": "q_c2_12",
+          "type": "short_answer",
+          "stem": "海明校验码的编码规则有哪些？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：若海明码的最高位号为m，最低位号为1，即ＨmＨm-1…Ｈ2Ｈ1，则海明码的编码规则是：\n（1）校验位与数据位之和为m，每个校验位Pi在海明码中被分在位号2i-1的位置上，其余各位为数据位，并按从低向高逐位依次排列的关系分配各数据位。\n（2）海明码的每一位位码Hi（包括数据位和校验位）由多个校验位校验，其关系是被校验的每一位位号要等于校验它的各校验位的位号之和。"
+        },
+        {
+          "id": "q_c2_13",
+          "type": "short_answer",
+          "stem": "简述CRC码的纠错原理。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：CRC码是一种纠错能力较强的编码。在进行校验时，将CRC码多项式与生成多项式G(X)相除，若余数为0，则表明数据正确；当余数不为0时，说明数据有错。只要选择适当的生成多项式G(X)，余数与CRC码出错位位置的对应关系是一定的，由此可以用余数作为依据判断出错位置从而纠正错码。"
+        },
+        {
+          "id": "q_c2_14",
+          "type": "short_answer",
+          "stem": "运算器由哪几部分组成？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：运算器的基本结构应包括以下几个部分：\n(1) 能实现算术和逻辑运算功能的部件ALU；\n(2) 存放待加工的信息或加工后的结果信息的通用寄存器组；\n(3) 按操作要求控制数据输入的部件：多路开关或数据锁存器；\n(4) 按操作要求控制数据输出的部件：输出移位和多路开关；\n(5) 计算器与其它部件进行信息传送的总线以及 总线接收器与发送器；总线接收器与发送器通常是由三态门构成的。"
+        },
+        {
+          "id": "q_c2_15",
+          "type": "short_answer",
+          "stem": "主存储器有哪些性能指标？它们的含义是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：存储器的性能指标是对存储器进行设计、使用和提高时的主要依据，存储器性能指标也称为存储器参数。\n（1） 存储容量是指一个功能完备的存储器所能容纳的二进制信息总量，即可存储多少位二进制信息代码。\n（2） 存储器速度：存储器取数时间和存储器存取周期\n（3） 数据传输率：单位时间可写入存储器或从存储器取出信息的最大数量，称为数据传输率或称为存储器传输带宽bM\n（4） 可靠性存储器的可靠性是指在规定时间内存储器无故障的情况，一般用平均无故障时间MTBF来衡量。\n（5） 价格：又称成本，它是衡量主存储器经济性能的重要指标。"
+        },
+        {
+          "id": "q_c2_16",
+          "type": "short_answer",
+          "stem": "主存的基本组成有哪些部分？各部分主要的功能是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：主存储器的基本组成：\n（1）贮存信息的存储体。一般是一个全体基本存储单元按照一定规则排列起来的存储阵列。存储体是存储器的核心。\n（2）信息的寻址机构，即读出和写入信息的地址选择机构。这包括：地址寄存器（MAR）和地址译码器。地址译码器完成地址译码，地址寄存器具有地址缓冲功能。\n（3）存储器数据寄存器MDR。在数据传送中可以起数据缓冲作用。\n（4）写入信息所需的能源，即写入线路、写驱动器等。\n（5）读出所需的能源和读出放大器，即读出线路、读驱动器和读出放大器。\n（6）存储器控制部件。包括主存时序线路、时钟脉冲线路、读逻辑控制线路，写或重写逻辑控制线路以及动态存储器的定时刷新线路等，这些线路总称为存储器控制部件。"
+        },
+        {
+          "id": "q_c2_17",
+          "type": "short_answer",
+          "stem": "静态MOS存储元、动态MOS存储元各有什么特点？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：在MOS半导体存储器中，根据存储信息机构的原理不同，又分为静态MOS存储器（SRAM）和动态MOS存储器（DRAM），前者利用双稳态触发器来保存信息，只要不断电，信息不会丢失，后者利用MOS电容存储电荷来保存信息，使用时需不断给电容充电才能使信息保持。"
+        },
+        {
+          "id": "q_c2_18",
+          "type": "short_answer",
+          "stem": "什么是刷新？为什么要刷新？有哪几种常用的刷新方式？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：对动态存储器要每隔一定时间（通常是2ms）给全部基本存储元的存储电容补充一次电荷，称为RAM的刷新，2ms是刷新间隔时间。由于存放信息的电荷会有泄漏，动态存储器的电荷不能象静态存储器电路那样，由电源经负载管源源不断地补充，时间一长，就会丢失信息，所以必须刷新。常用的刷新方式有两种：集中式刷新、分布式刷新。"
+        },
+        {
+          "id": "q_c2_19",
+          "type": "short_answer",
+          "stem": "简要说明提高存储器速度有哪些措施？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：高速缓冲存储器、多体交叉存储器。"
+        },
+        {
+          "id": "q_c2_20",
+          "type": "short_answer",
+          "stem": "Cache有哪些特点？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：Cache具有如下特点：\n(1) 位于CPU与主存之间，是存储器层次结构中级别最高的一级。\n(2) 容量比主存小，目前一般有数KB到数MB。\n(3) 速度一般比主存快5~10倍，通常由存储速度高的双极型三极管或SRAM组成。\n(4) 其容量是主存的部分副本。\n(5) 可用来存放指令，也可用来存放数据。\n(6) 快存的功能全部由硬件实现，并对程序员透明。"
+        },
+        {
+          "id": "q_c2_21",
+          "type": "short_answer",
+          "stem": "如何区别存储器和寄存器？两者是一回事的说法对吗？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：存储器和寄存器不是一回事。存储器在CPU的外边，专门用来存放程序和数据，访问存储器的速度较慢。寄存器属于CPU的一部分，访问寄存器的速度很快。"
+        },
+        {
+          "id": "q_c2_22",
+          "type": "short_answer",
+          "stem": "存储器的主要功能是什么？为什么要把存储系统分成若干个不同层次？主要有哪些层次？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：存储器的主要功能是用来保存程序和数据。存储系统是由几个容量、速度和价格各不相同的存储器用硬件、软件以及硬件与软件相结合的方法连接起来的系统。把存储系统分成若干个不同层次的目的是为了解决存储容量、存取速度和价格之间的矛盾。由高速缓冲存储器、主存储器和辅助存储器构成的三级存储系统可以分为两个层次，其中高速缓冲和主存间称为Cache－主存存储层次（Cache存储系统）；主存和辅存间称为主存－辅存存储层次（虚拟存储系统）。"
+        },
+        {
+          "id": "q_c2_23",
+          "type": "short_answer",
+          "stem": "说明存储周期和存取时间的区别。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：存取周期是指主存进行一次完整的读写操作所需的全部时间，即连续两次访问存储器操作之间所需要的最短时间。存取时间是指从启动一次存储器操作到完成该操作所经历的时间。存取周期一定大于存取时间。"
+        },
+        {
+          "id": "q_c2_24",
+          "type": "short_answer",
+          "stem": "指令格式设计的准则有哪些？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：一台计算机选择怎样的指令格式，涉及多方面因素。一般要求指令的字长要短一些，以得到时间和空间上的优势。但指令也必须有足够的长度以利于增加信息量。再者，指令字长一般应是机器字符长度的整数倍以便存储系统的管理。另外，指令格式的设计还与如何选定指令中操作数地址的位数有关。"
+        },
+        {
+          "id": "q_c2_25",
+          "type": "short_answer",
+          "stem": "指令是灵活多变的，体现在哪些方面？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：指令是灵活多变的，主要体现在以下几个方面：指令格式多样；寻址方式丰富；指令类型多种；操作码位数可随地址码个数变化而变化（扩展操作码方式）；指令长度可变等。"
+        },
+        {
+          "id": "q_c2_26",
+          "type": "short_answer",
+          "stem": "试比较基址寻址和变址寻址的异同点。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：基址寻址方式和变址寻址方式，在形式上是类似的。但用户可使用变址寻址方式编写程序，而基址寻址方式中对于基址寄存器，用户程序无权操作和修改，由系统软件管理控制程序使用特权指令来管理的。再者基址寻址方式主要用以解决程序在存储器中的定位和扩大寻址空间等问题。"
+        },
+        {
+          "id": "q_c2_27",
+          "type": "short_answer",
+          "stem": "堆栈是什么？它有什么特点？功能有哪些？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：（1）堆栈的概念\n· 是若干个存储单元(或寄存器)的有序集合，它顺序地存放一组元素。\n· 数据的存取都只能在栈顶单元内进行，即数据的进栈与出栈都只能经过栈顶单元这个“出入口”。\n· 堆栈中的数据采用“先进后出”或“后进先出”的存取工作方式。\n（2）堆栈结构在计算机中的作用\n· 具有堆栈结构的机器使用零地址指令，这不仅合指令长度短，指令结构简单，机器硬件简化。\n· 实现程序调用，子程序嵌套调用和递归调用。\n· 对于“中断”技术，堆栈更是不可缺少的，保存“断点”和“现场”。\n（3）堆栈的操作\n设数据进栈方向为从高地址向低地址发展，当向堆栈压入数据时，SP的内容先自动递减而指向一个新的空栈顶单元，再把数据写入此栈顶单元；当数据弹出堆栈时，立即读出SP所指向的栈顶单元内容，再把SP内容自动递增而指向新的栈顶位置。即\nPUSH X； (SP)-1®SP\n(X)®(SP)\nPOP X； ((SP))®X\n(SP)+1®SP"
+        },
+        {
+          "id": "q_c2_28",
+          "type": "short_answer",
+          "stem": "指令长度和机器字长有什么关系？半字长指令、单字长指令、双字长指令分别表示什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：指令长度与机器字长没有固定关系，指令长度可以等于机器字长，也可以大于或小于机器字长。通常，把指令长度等于机器字长的指令称为单字长指令；指令长度等于半个机器字长的指令称为半字长指令；指令长度等于两个机器字长的指令称为双字长指令。"
+        },
+        {
+          "id": "q_c2_29",
+          "type": "short_answer",
+          "stem": "计算机进行程序控制工作的基本原理是怎样的？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：程序控制原理：\n（1）编程；\n（2）送MM（通过输入设备）；\n（3）机器工作时，是按一定的序列逐条取出指令，分析指令，执行指令，并自动转到下一条指令执行，直到程序规定的任务完成；\n（4）程序控制由控制器承担，程序存储由存储器完成。"
+        },
+        {
+          "id": "q_c2_30",
+          "type": "short_answer",
+          "stem": "控制器的基本功能是什么？基本组成部件包括哪些？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：控制器的基本功能就是负责指令的读出，进行识别和解释，并指挥协调各功能部件执行指令。控制器的基本结构包括：指令部件、时序部件、微操作控制线路、中断控制逻辑。"
+        },
+        {
+          "id": "q_c2_31",
+          "type": "short_answer",
+          "stem": "微程序控制的基本思想是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：微程序控制技术在现今计算机设计中得到广泛的采用，其实质是用程序设计的思想方法来组织操作控制逻辑。"
+        },
+        {
+          "id": "q_c2_32",
+          "type": "short_answer",
+          "stem": "说明机器指令和微指令的关系。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：抽象级别不同。机器指令是由一组二进制代码组成的。微指令是具有微地址的控制字。一系列微指令的有序集合构成微程序。在微程序控制逻辑法中，机器指令由微程序实现。格式不同。机器指令包括操作码和操作数地址码字段，微指令根据编译法的不同有多种情况，一般包括微操作信息和下地址字段。"
+        },
+        {
+          "id": "q_c2_33",
+          "type": "short_answer",
+          "stem": "控制器有哪几种控制方式？各自有什么特点？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：控制器的控制方式可以分为3种：同步控制方式、异步控制方式和联合控制方式。\n同步控制控制方式的各项操作都由统一的时序信号控制，在每个机器周期中产生统一数目的节拍电位和工作脉冲。这种控制方式设计简单，容易实现；但是对于许多简单指令来说会有较多的空闲时间，造成较大数量的时间浪费，从而影响了指令的执行速度。\n异步控制方式的各项操作不采用统一的时序信号控制，而根据指令或部件的具体情况决定，需要多少时间，就占用多少时间。异步控制方式没有时间上的浪费，因而提高了机器的效率，但是控制比较复杂。\n联合控制方式是同步控制和异步控制相结合"
+        },
+        {
+          "id": "q_c2_34",
+          "type": "short_answer",
+          "stem": "指令和数据都存放在主存，如何识别从主存储器中取出的是指令还是数据？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：指令和数据都存放在主存，它们都以二进制代码形式出现，区分的方法为：\n（1）取指令或数据时所处的机器周期不同：取指周期取出的是指令；分析、取数或执行周期取出的是数据。\n（2）取指令或数据时地址的来源不同：指令地址来源于程序计算器；数据地址来源于地址形成部件。"
+        },
+        {
+          "id": "q_c2_35",
+          "type": "short_answer",
+          "stem": "什么是微指令和微操作？微程序和机器指令有何关系？微程序和程序之间有何关系？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：微指令是控制计算机各部件完成某个基本微操作的命令。微操作是指计算机中最基本的、不可再分解的操作。微指令和微操作是一一对应的，微指令是微操作的控制信号，微操作是微指令的操作过程。微指令是若干个微命令的集合。微程序是机器指令的实时解释器，每一条机器指令都对应一个微程序。\n微程序和程序是两个不同的概念。微程序是由微指令组成的，用于描述机器指令，实际上是机器指令的实时解释器，微程序是由计算机的设计者事先编制好并存放在控制存储器中的，一般不提供给用户；程序是由机器指令组成的，由程序员事先编制好并存放在主存放器中。"
+        },
+        {
+          "id": "q_c2_36",
+          "type": "short_answer",
+          "stem": "比较水平微指令和垂直微指令的优缺点。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：（1）水平型微指令并行操作能力强、效率高并且灵活性强，而垂直型微指令则较差。（2）水平型微指令执行一条指令的时间短，垂直型微指令执行时间长。3）由水平型微指令解释指令的微程序，因而具有微指令字比较长，但微程序短的特点，而垂直型微指令则正好相反。\n（4）水平型微指令用户难以掌握，而垂直型微指令与指令相似，相对来说比较容易。"
+        },
+        {
+          "id": "q_c2_37",
+          "type": "short_answer",
+          "stem": "比较单总线、双总线和多总线结构的性能特点。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：在单总线结构中，要求连接到总线上的逻辑部件必须高速运行，以便在某些设备需要使用总线时，能迅速获得总线控制权；而当不再使用总线时，能迅速放弃总线控制权。否则，由于一条总线由多种功能部件共用，可能导致很大的时间延迟。\n在双总线结构中，存在2种总线：存储总线，用于CPU与主存储器的信息交换；I/O总线，用于外设与主机的信息交换。\n在双总线结构的基础之上，为了使高速外设(如磁盘机)能高速度地与主存储器进行数据交换，在高速外设与主存储器之间可以增设直接存储器访问(DMA：Direct Memory Access)方式的高速I/O总线(DMA总线)，从而形成多总线结构"
+        },
+        {
+          "id": "q_c2_38",
+          "type": "short_answer",
+          "stem": "什么叫总线周期、时钟周期、指令周期？它们之间一般有什么关系？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：时钟周期是系统工作的最小时间单位，它由计算机主频决定；总线周期指总线上两个设备进行一次信息传输所需要的时间（如CPU对存储器或I/O端口进行一次读/写操作所需的时间）；指令周期指CPU执行一条指令所需要的时间。\n三者之间的关系是：时钟周期是基本动作单位；一个总线周期通常由n个时钟周期组成；而一个指令周期中可能包含有一个或几个总线周期，也可能一个总线周期都没有，这取决于该指令的功能。"
+        },
+        {
+          "id": "q_c2_39",
+          "type": "short_answer",
+          "stem": "说明总线结构对计算机系统性能的影响。",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：主要影响有以下三方面：\n（1）最大存储容量\n单总线系统中，最大内存容量必须小于由计算机字长所决定的可能地址总线。\n双总线系统中，存储容量不会受到外围设备数量的影响\n（2）指令系统\n双总线系统，必须有专门的I/O指令系统\n单总线系统，访问内存和I/O使用相同指令\n（3）吞吐量\n总线数量越多，吞吐能力越大"
+        },
+        {
+          "id": "q_c2_40",
+          "type": "short_answer",
+          "stem": "接口电路在系统结构中的作用是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：外设接口（或叫作I/O接口）是主机和外设（控制器）之间的实体部件，是实现主机与外设之间信息交换所必不可少的硬件支持。"
+        },
+        {
+          "id": "q_c2_41",
+          "type": "short_answer",
+          "stem": "接口电路应具备哪些基本功能？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：接口电路应具有的基本的功能：（1）数据的暂存与缓冲；（2）保存设备的工作状态；（3）信息交换方式的控制；（4）通信联络控制；（5）外设的识别；（6）数据格式的变换控制。"
+        },
+        {
+          "id": "q_c2_42",
+          "type": "short_answer",
+          "stem": "外部设备在系统中如何编址，如何与主机连接？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：通常根据与存储器地址的关系，有两种编址方式。\n（1）统一编址：指外设接口中的I/O寄存器和主存单元一样看待，将它们和主存单元组合在一起编排地址；或者说，将主存的一部分地址空间用作I/O地址空间。这样就可以用访问主存的指令去访问外设的某个寄存器，因而也就不需要专门的I/O指令，可以简化CPU的设计。\n（2）单独编址：为了更清楚地区别I/O操作和存储器操作，I/O地址通常与存储地址分开独立编址。这样，在系统中就存在了另一种与存储地址无关的I/O地址，CPU也必须具有专用于输入输出操作的I/O指令和控制逻辑。"
+        },
+        {
+          "id": "q_c2_43",
+          "type": "short_answer",
+          "stem": "什么是I/O组织方式？有哪几种I/O组织方式？各自的特点是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：I/O组织是指计算机主机与外部设备之间的信息交换方式。计算机主机与外设之间的信息交换方式有5种：程序查询式、中断式、DMA式、通道式、外围处理机方式。\n从系统结构的观点看，前两种方式是以CPU为中心的控制，都需要CPU执行程序来进行I/O数据传送，而DMA式和通道式这两种方式是以主存贮器为中心的控制，数据可以在主存和外设之间直接传送。对于最后一种方式，则是用微型或小型计算机进行输入和输出控制。程序查询和程序中断方式适用于数据传输率比较低的外设，而DMA、通道和外围处理机使用于数据传输率比较高的外设。程序查询式控制简单，但系统效率很低；中断式通过服务程序完成数据交换，实现了主机与外设的并行性；DMA式通过硬件实现了数据传送，速度快，但只能控制同一类外设；通道式采用执行通道程序实现对不同类型设备的控制和管理，并行性进一步提高；外围处理机方式具有更大的灵活性和并行性。"
+        },
+        {
+          "id": "q_c2_44",
+          "type": "short_answer",
+          "stem": "查询方式和中断方式的主要异同点是什么？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：两种方式都是以CPU为中心的控制方式，都需要CPU执行程序来进行I/O数据传送。程序查询式控制简单，但系统效率很低，无法实现并行操作；中断式通过服务程序完成数据交换，实现了主机与外设的并行性。"
+        },
+        {
+          "id": "q_c2_45",
+          "type": "short_answer",
+          "stem": "什么是中断？中断技术给计算机系统带来了什么作用？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：中断是指这样一个过程：当计算机执行正常程序时，系统中出现某些异常情况或特殊请求，CPU暂停它正在执行的程序，而转去处理所发生的事件；CPU处理完毕后，自动返回到原来被中断了的程序继续运行。中断的作用：（1）主机与外部设备并行工作；（2）实现实时处理；（3）硬件故障处理；（4）实现多道程序和分时操作。"
+        },
+        {
+          "id": "q_c2_46",
+          "type": "short_answer",
+          "stem": "中断系统为什么要进行中断判优？何时进行中断判优？如何进行判优？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：（1）中断优先级有两个方面的含义：（A）一是中断请求与CPU现行程序优先级的问题；（B）另一含义是各中断源之间，谁更迫切的问题。（2）方法：（A） 软件；（B）硬件：为了得到较高的效率，一般采用硬件判优方法。判优逻辑随着判优方案的不同可有不同的结构，其组成部分既可能在设备接口之中，也可能在CPU内部，也可能这两部分都有。其作用是决定CPU的响应并且找出最高优先请求者，如果确定接收这个请求的话，就由CPU发出中断响应信号INTA。（C）软硬件结合。中断判优发生在中断过程的第二步，中断请求之后，中断响应之前。"
+        },
+        {
+          "id": "q_c2_47",
+          "type": "short_answer",
+          "stem": "外部设备有哪些主要功能？可以分为哪些大类？各类中有哪些典型设备？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：外部设备的主要功能有数据的输入、输出、成批存储以及对信息的加工处理等。外部设备可以分为五大类：输入输出设备、辅助存储器、终端设备、过程控制设备和脱机设备。其典型设备有键盘、打印机、磁盘、智能终端、数/模转换器和键盘－软盘数据站等。"
+        },
+        {
+          "id": "q_c2_48",
+          "type": "short_answer",
+          "stem": "磁表面存储器的特点有哪些？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：磁表面存储器有如下显著的特点：\n（1）存储密度高，记录容量大，每位价格低；\n（2）记录介质可以重复使用；\n（3）记录信息可长时间保存而不致丢失；\n（4）非破坏性读出，读出时不需再生信息；\n（5）存取速度较低，机械结构复杂，对工作环境要求较严。"
+        },
+        {
+          "id": "q_c3_01",
+          "type": "short_answer",
+          "stem": "设机器字长32位，定点表示，尾数31位，数符1位，问：\n(1) 定点原码整数表示时，最大正数是多少？最大负数是多少？\n(2) 定点原码小数表示时，最大正数是多少？最大负数是多少？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：（1）定点原码整数表示：\n最大正数：\n数值 = （231 – 1）10\n最大负数：\n数值 = -（231 – 1）10\n（2）定点原码小数表示：\n最大正数 = （1 – 2-31 ）10\n最大负数 = -（1 – 2-31 ）10"
+        },
+        {
+          "id": "q_c3_02",
+          "type": "short_answer",
+          "stem": "现有1024×1的存储芯片，若用它组成容量为16K×8的存储器。试求：\n(1) 实现该存储器所需的芯片数量？\n(2) 若将这些芯片分装在若干个块板上，每块板的容量为4K×8，该存储器所需的地址线总位数是多少？其中几位用于选板？几位用于选片？几位用作片内地址？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：（1）需1024×1的芯片128片。\n（2）该存储器所需的地址线总位数是14位，其中2位用于选板，2位用于选片，10位用作片内地址。"
+        },
+        {
+          "id": "q_c3_03",
+          "type": "short_answer",
+          "stem": "设存储器容量为32位，字长64位，模块数m = 8，分别用顺序方式和交叉方式进行组织。若存储周期T = 200ns，数据总线宽度为64位，总线传送周期为50ns，则顺序存储器和交叉存储器带宽各是多少?",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：顺序存储器和交叉存储器连续读出m=8个字的信息总量都是：\nq = 64位× 8 =512位\n顺序存储器和交叉存储器连续读出8个字所需的时间分别是：\nt2 = mT = 8 × 200ns =1600ns =16 × 10 -7 （S）\nt1 = T + （m–1）t =200ns + 7×50ns = 550ns = 5.5 × 10-7 （S）\n顺序存储器带宽 W2 = q/t2 = 512 / （16×10-7） = 32 × 107（位/S）\n交叉存储器带宽 W1 = q/t1 = 512/ （5.5×10-7） = 73 × 107（位/S）"
+        },
+        {
+          "id": "q_c3_04",
+          "type": "short_answer",
+          "stem": "CPU的地址总线16根(A15~A0，A0是低位)，双向数据总线16根(D15~D0)，控制总线中与主存有关的信号有!MREQ(允许访存，低电平有效)，R/!W(高电平读命令，低电平写命令)。主存地址空间分配如下：0~8191为系统程序区，由EPROM芯片组成，从8192起一共32K地址空间为用户程序区，最后(最大地址)4K地址空间为系统程序工作区。如图1所示。上述地址为十进制，按字编址。现有如下芯片。\nEPROM： 8K×16位(控制端仅有!CS)，16位×8位\nSRAM： 16K×1位，2K×8位，4K×16位，8K×16位\n请从上述芯片中选择芯片设计该计算机的主存储器，画出主存逻辑框图。\n图1 地址分配情况",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：主存地址分布及芯片连接图如图2所示。根据给定条件，选用EPROM 8K×16位 芯片1片，SRAM 8K×16位芯片4片，4K×16位芯片1片，3:8译码器1片，与非门及反向器。\nA12-A0进行片内译码\nA15-A13进行片外译码（8组）\n图2 主存地址分布及芯片连接图"
+        },
+        {
+          "id": "q_c3_05",
+          "type": "short_answer",
+          "stem": "某计算机指令字长16位，地址码是6位，指令有无地址、一地址和二地址3种格式，设有N条二地址指令，无地址指令M条，试问1地址指令最多有多少条？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "解：设1地址指令有X条\n（（24-N）*26-X）*26=M\n得：X=（24-N）*26-M*2-6"
+        },
+        {
+          "id": "q_c3_06",
+          "type": "short_answer",
+          "stem": "假设某计算机指令长度为20位，具有双操作数、单操作数和无操作数3类指令格式，每个操作数地址规定用6位表示。 问：若操作码字段固定为8位，现已设计出m条双操作数指令，n条无操作数指令，在此情况下，这台计算机最多可以设计出多少条单操作数指令？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "答：由于设定全部指令采用8位固定的OP字段，故这台计算机最多的指令条数为28=256\n条。因此最多还可以设计出（256-m-n）条单操作数指令。"
+        },
+        {
+          "id": "q_c3_07",
+          "type": "short_answer",
+          "stem": "有4级流水线分别完成取指、指令译码并取数、运算、送结果4步操作，假设完成各步操作的时间依次为100ns、80ns、50ns。\n(1) 流水线的操作周期应设计为多少？\n(2) 若相邻2条指令发生数据相关，而且在硬件上不采取措施，那么第2条指令要推迟多少时间进行？\n(3) 如果在硬件设计上加以改进，至少需推迟多少时间？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "解：\n（1）流水线的操作时钟周期 t按四步操作中最长时间来考虑,所以t=100ns。\n（2）两条指令发生数据相关冲突情况：\nADD R1，R2，R3； R2+R3->R1\nSUB R4，R1，R5； R1-R5->R4\n两条指令在流水线中执行情况如表6-4所示:\n表6-4 指令在流水线上的执行情况\n时钟指令1234567ADDIDEWSUBIDEW\nADD指令在时钟4时将结果写入寄存器堆（R1），但SUB指令在时钟3时读寄存器堆（R1）。本来ADD指令应先写入R1，SUB指令后读R1，结果变成SUB指令先读R1，ADD指令后写R1，因而了发生两条指令间数据相关。如果硬件上不采取措施，第2条指令SUB应至少推迟2个操作时钟周期（2×100ns）。\n（3）如果硬件上加以改进（采取旁路技术），可推迟1个操作时钟周期（100ns）。"
+        },
+        {
+          "id": "q_c3_08",
+          "type": "short_answer",
+          "stem": "某系统总线的一个存取周期最快为3个总线时钟周期，在一个总线周期中可以存取32位数据。若总线的时钟频率为8.33MHz，则总线的带宽为多少MB/s？",
+          "analysis": null,
+          "exam_point_summary": "",
+          "cognitive_dimension": "",
+          "difficulty": "",
+          "is_incomplete": null,
+          "correct_answer": "解：总线的带宽=数据宽度×总线周期的最高频率\n=（32/8）Byte×（8.33/3）M/s\n= 11.1 MB/s"
+        }
+      ]
+    }
+  ],
+  "question_count": 119,
+  "incomplete_count": 119
+}

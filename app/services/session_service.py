@@ -1,5 +1,12 @@
 """
-会话服务
+会话持久化服务（纯 DB CRUD 层）
+
+职责：
+  - chat_sessions 表的增删查
+  - context_blocks 表的增删查改
+
+不包含任何业务逻辑（LLM history 格式化、system prompt 保留等）——
+这些逻辑全部由 ContextManager 承担。
 """
 
 import json
@@ -12,18 +19,14 @@ from app.db import get_db
 
 
 class SessionService:
-    """会话持久化服务"""
+    """会话与 context block 的数据库交互层"""
 
     def __init__(self):
         self.db = get_db()
 
-    def _next_message_index(self, session_id: int) -> int:
-        cursor = self.db.conn.cursor()
-        row = cursor.execute(
-            "SELECT COALESCE(MAX(message_index), 0) AS max_idx FROM chat_messages WHERE session_id = ?",
-            (session_id,),
-        ).fetchone()
-        return int(row["max_idx"]) + 1
+    # ==================================================================
+    # chat_sessions CRUD
+    # ==================================================================
 
     def create_session(
         self,
@@ -105,93 +108,14 @@ class SessionService:
             is_default=True,
         )
 
-    def get_session_with_messages(self, session_code: str, user_id: int) -> Optional[Dict[str, Any]]:
+    def get_session_with_blocks(self, session_code: str, user_id: int) -> Optional[Dict[str, Any]]:
+        """获取 session 信息及其全部 context_blocks 原始行（反序列化由 ContextManager 负责）"""
         session = self.get_session_by_code(session_code=session_code, user_id=user_id)
         if not session:
             return None
-        cursor = self.db.conn.cursor()
-        rows = cursor.execute(
-            """
-            SELECT role, content, message_index, created_at, sources_json
-            FROM chat_messages
-            WHERE session_id = ?
-            ORDER BY message_index ASC
-            """,
-            (session["id"],),
-        ).fetchall()
-        messages: List[Dict[str, Any]] = []
-        for row in rows:
-            item = dict(row)
-            item["sources"] = json.loads(item.pop("sources_json", "[]"))
-            messages.append(item)
-        session["messages"] = messages
+        rows = self.list_blocks(session["id"])
+        session["blocks"] = rows
         return session
-
-    def append_message(
-        self,
-        session_id: int,
-        role: str,
-        content: str,
-        sources: Optional[List[str]] = None,
-    ) -> Dict[str, Any]:
-        idx = self._next_message_index(session_id)
-        cursor = self.db.conn.cursor()
-        cursor.execute(
-            """
-            INSERT INTO chat_messages (session_id, role, content, message_index, sources_json)
-            VALUES (?, ?, ?, ?, ?)
-            """,
-            (session_id, role, content, idx, json.dumps(sources or [], ensure_ascii=False)),
-        )
-        now = datetime.utcnow().isoformat()
-        cursor.execute(
-            """
-            UPDATE chat_sessions
-            SET updated_at = ?, last_message_at = ?
-            WHERE id = ?
-            """,
-            (now, now, session_id),
-        )
-        self.db.conn.commit()
-        return {
-            "session_id": session_id,
-            "role": role,
-            "content": content,
-            "message_index": idx,
-            "sources": sources or [],
-        }
-
-    def get_message_history_for_llm(self, session_id: int, limit: int) -> List[Dict[str, str]]:
-        cursor = self.db.conn.cursor()
-        rows = cursor.execute(
-            """
-            SELECT role, content
-            FROM chat_messages
-            WHERE session_id = ?
-            ORDER BY message_index DESC
-            LIMIT ?
-            """,
-            (session_id, limit),
-        ).fetchall()
-        # 倒序取回后反转，保持时间正序
-        history = [dict(row) for row in reversed(rows)]
-        return [{"role": row["role"], "content": row["content"]} for row in history if row["role"] != "system"]
-
-    def reset_session_messages(self, session_id: int) -> None:
-        cursor = self.db.conn.cursor()
-        cursor.execute(
-            "DELETE FROM chat_messages WHERE session_id = ? AND role != 'system'",
-            (session_id,),
-        )
-        cursor.execute(
-            """
-            UPDATE chat_sessions
-            SET updated_at = ?, last_message_at = NULL
-            WHERE id = ?
-            """,
-            (datetime.utcnow().isoformat(), session_id),
-        )
-        self.db.conn.commit()
 
     def delete_session(self, session_id: int, user_id: int) -> bool:
         cursor = self.db.conn.cursor()
@@ -206,6 +130,98 @@ class SessionService:
         cursor = self.db.conn.cursor()
         cursor.execute(
             "UPDATE chat_sessions SET updated_at = ? WHERE id = ?",
+            (datetime.utcnow().isoformat(), session_id),
+        )
+        self.db.conn.commit()
+
+    def _update_session_timestamp(self, session_id: int) -> None:
+        """写入 block 后同步更新 session 时间戳"""
+        now = datetime.utcnow().isoformat()
+        self.db.conn.cursor().execute(
+            "UPDATE chat_sessions SET updated_at = ?, last_message_at = ? WHERE id = ?",
+            (now, now, session_id),
+        )
+
+    # ==================================================================
+    # context_blocks CRUD
+    # ==================================================================
+
+    def next_block_index(self, session_id: int) -> int:
+        """返回下一个可用的 block_index"""
+        cursor = self.db.conn.cursor()
+        row = cursor.execute(
+            "SELECT COALESCE(MAX(block_index), -1) AS max_idx FROM context_blocks WHERE session_id = ?",
+            (session_id,),
+        ).fetchone()
+        return int(row["max_idx"]) + 1
+
+    def insert_block(self, session_id: int, row: Dict[str, Any]) -> None:
+        """
+        插入一行 context_block。
+        row 格式由 ContextBlock.to_row() 产生：
+          {block_id, block_index, role, block_type, content, payload_json, created_at}
+        """
+        cursor = self.db.conn.cursor()
+        cursor.execute(
+            """
+            INSERT INTO context_blocks
+                (session_id, block_id, block_index, role, block_type, content, payload_json, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                session_id,
+                row["block_id"],
+                row["block_index"],
+                row["role"],
+                row["block_type"],
+                row["content"],
+                row.get("payload_json", "{}"),
+                row.get("created_at", datetime.utcnow().isoformat()),
+            ),
+        )
+        self._update_session_timestamp(session_id)
+        self.db.conn.commit()
+
+    def list_blocks(self, session_id: int) -> List[Dict[str, Any]]:
+        """按 block_index 升序返回 session 的全部 context_blocks 原始行"""
+        cursor = self.db.conn.cursor()
+        rows = cursor.execute(
+            """
+            SELECT block_id, block_index, role, block_type, content, payload_json, created_at
+            FROM context_blocks
+            WHERE session_id = ?
+            ORDER BY block_index ASC
+            """,
+            (session_id,),
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+    def update_block_payload(self, session_id: int, block_id: str, payload: Dict[str, Any]) -> None:
+        """更新指定 block 的 payload_json（用于 reference 回写等）"""
+        cursor = self.db.conn.cursor()
+        cursor.execute(
+            """
+            UPDATE context_blocks
+            SET payload_json = ?
+            WHERE session_id = ? AND block_id = ?
+            """,
+            (json.dumps(payload, ensure_ascii=False), session_id, block_id),
+        )
+        self.db.conn.commit()
+
+    def clear_blocks(self, session_id: int) -> None:
+        """清空 session 的全部 context_blocks"""
+        cursor = self.db.conn.cursor()
+        cursor.execute(
+            "DELETE FROM context_blocks WHERE session_id = ?",
+            (session_id,),
+        )
+        cursor.execute(
+            """
+            UPDATE chat_sessions
+            SET updated_at = ?, last_message_at = NULL
+            WHERE id = ?
+            """,
             (datetime.utcnow().isoformat(), session_id),
         )
         self.db.conn.commit()

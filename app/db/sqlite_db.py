@@ -100,9 +100,31 @@ class SQLiteDB:
                 FOREIGN KEY (session_id) REFERENCES chat_sessions(id) ON DELETE CASCADE
             );
 
+            CREATE TABLE IF NOT EXISTS context_blocks (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                session_id INTEGER NOT NULL,
+                block_id TEXT NOT NULL,
+                block_index INTEGER NOT NULL,
+                role TEXT NOT NULL CHECK (role IN ('system', 'user', 'assistant')),
+                block_type TEXT NOT NULL,
+                content TEXT NOT NULL DEFAULT '',
+                payload_json TEXT NOT NULL DEFAULT '{}',
+                created_at TEXT NOT NULL DEFAULT (datetime('now')),
+                FOREIGN KEY (session_id) REFERENCES chat_sessions(id) ON DELETE CASCADE,
+                UNIQUE(session_id, block_id)
+            );
+
+            CREATE TABLE IF NOT EXISTS question_bank_manifest (
+                course_id INTEGER PRIMARY KEY,
+                manifest_json TEXT NOT NULL,
+                updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+                FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
+            );
+
             CREATE INDEX IF NOT EXISTS idx_courses_code ON courses(course_code);
             CREATE INDEX IF NOT EXISTS idx_sessions_course_user ON chat_sessions(course_id, user_id);
             CREATE INDEX IF NOT EXISTS idx_messages_session_idx ON chat_messages(session_id, message_index);
+            CREATE INDEX IF NOT EXISTS idx_blocks_session_idx ON context_blocks(session_id, block_index);
             """
         )
         self._conn.commit()

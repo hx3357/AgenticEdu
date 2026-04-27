@@ -6,6 +6,7 @@ import { deleteCourse, listCourses } from '../services/api/courses'
 import { CourseCard } from '../components/CourseCard'
 import { CourseFormDialog } from '../features/courses/CourseFormDialog'
 import { RagTestDialog } from '../features/admin/RagTestDialog'
+import { QuestionBankJsonDialog } from '../features/admin/QuestionBankJsonDialog'
 import { FAB_OFFSET } from '../features/courses/constants'
 import { displayNotification } from '../features/notifications/NotificationContext'
 import type { Course } from '../types/api'
@@ -27,6 +28,8 @@ export function AdminCoursesPage() {
   const [createOpen, setCreateOpen] = useState(false)
   const [editCourse, setEditCourse] = useState<Course | null>(null)
   const [ragCourse, setRagCourse] = useState<Course | null>(null)
+  const [qbCourse, setQbCourse] = useState<Course | null>(null)
+  const [questionBankCourse, setQuestionBankCourse] = useState<Course | null>(null)
 
   const deleteCourseMutation = useMutation({
     mutationFn: (courseId: string) => deleteCourse(token!, courseId),
@@ -57,6 +60,7 @@ export function AdminCoursesPage() {
             onEdit={() => setEditCourse(course)}
             onDelete={() => deleteCourseMutation.mutate(course.course_id!)}
             onTestRag={() => setRagCourse(course)}
+            onManageQuestionBank={() => setQbCourse(course)}
           />
         ))}
       </div>
@@ -96,6 +100,20 @@ export function AdminCoursesPage() {
           course={editCourse}
           onClose={() => setEditCourse(null)}
           onSaved={() => setEditCourse(null)}
+          onOpenQuestionBank={() => {
+            setQuestionBankCourse(editCourse)
+            setEditCourse(null)
+          }}
+        />
+      )}
+
+      {/* 教师结构化题库编辑（从 CourseFormDialog 跳过来） */}
+      {questionBankCourse && (
+        <QuestionBankJsonDialog
+          open
+          courseId={questionBankCourse.course_id!}
+          courseName={questionBankCourse.course_name}
+          onClose={() => setQuestionBankCourse(null)}
         />
       )}
 
@@ -105,6 +123,16 @@ export function AdminCoursesPage() {
           open
           onClose={() => setRagCourse(null)}
           defaultCollection={`${COLLECTION_COURSE_PREFIX}${ragCourse.course_id}`}
+        />
+      )}
+
+      {/* Admin JSON 题库编辑器 */}
+      {qbCourse && (
+        <QuestionBankJsonDialog
+          open
+          courseId={qbCourse.course_id!}
+          courseName={qbCourse.course_name}
+          onClose={() => setQbCourse(null)}
         />
       )}
     </div>

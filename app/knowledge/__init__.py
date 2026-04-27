@@ -1,18 +1,15 @@
 """
 知识库处理模块
-包含PDF处理、文本分块、Embedding和向量存储
+包含 Embedding 和向量存储（共享基础设施），
+教材知识库见 knowledge.material，题库知识库见 knowledge.questionbank
 """
 
-from app.knowledge.pdf_processor import PDFProcessor
-from app.knowledge.text_splitter import TextSplitter
 from app.knowledge.embeddings import get_embedding_model
 from app.knowledge.vector_store import IVectorStore, get_vector_store
 
 __all__ = [
-    "PDFProcessor",
-    "TextSplitter", 
     "get_embedding_model",
     "IVectorStore",
-    "get_vector_store"
+    "get_vector_store",
 ]
 

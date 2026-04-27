@@ -47,6 +47,11 @@ class IVectorStore(ABC):
     async def delete_collection(self, collection_name: str) -> None:
         """Delete collection"""
         pass
+
+    @abstractmethod
+    async def delete_documents_by_source(self, collection_name: str, source_name: str) -> None:
+        """Delete all document chunks whose metadata["source"] matches source_name"""
+        pass
     
     @abstractmethod
     async def list_collections(self) -> List[str]:
@@ -156,6 +161,14 @@ class ChromaVectorStore(IVectorStore):
             self.client.delete_collection(collection_name)
             if collection_name in self._collections:
                 del self._collections[collection_name]
+        except Exception:
+            pass
+
+    async def delete_documents_by_source(self, collection_name: str, source_name: str) -> None:
+        try:
+            await self.ensure_collection(collection_name)
+            collection = self._collections[collection_name]
+            collection.delete(where={"source": source_name})
         except Exception:
             pass
     
@@ -286,6 +299,10 @@ class MilvusVectorStore(IVectorStore):
             utility.drop_collection(collection_name)
             if collection_name in self._collections:
                 del self._collections[collection_name]
+
+    async def delete_documents_by_source(self, collection_name: str, source_name: str) -> None:
+        """TODO: Implement per-source deletion for Milvus when MilvusVectorStore is fully implemented"""
+        pass
     
     async def list_collections(self) -> List[str]:
         await self._connect()

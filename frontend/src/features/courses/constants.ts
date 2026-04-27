@@ -11,7 +11,7 @@ export const FAB_OFFSET = 24
 export const MODAL_MAX_WIDTH = 640
 
 /** 教材文件上传接受类型 */
-export const MATERIAL_ACCEPT = '.pdf'
+export const MATERIAL_ACCEPT = '.pdf, .txt, .md'
 
 /** 缩略图上传接受类型 */
 export const THUMBNAIL_ACCEPT = 'image/*'

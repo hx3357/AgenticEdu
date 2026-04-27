@@ -39,8 +39,8 @@ def process_pdf_task(self, course_id: str, pdf_path: str):
         处理结果
     """
     import asyncio
-    from app.knowledge.pdf_processor import PDFProcessor
-    from app.knowledge.text_splitter import TextSplitter
+    from app.knowledge.material.pdf_processor import PDFProcessor
+    from app.knowledge.material.text_splitter import TextSplitter
     from app.knowledge.vector_store import get_vector_store
     from app.knowledge.embeddings import get_embedding_model
     

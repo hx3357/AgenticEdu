@@ -15,13 +15,14 @@ interface CourseCardProps {
   onDelete?: () => void
   /** admin 模式下点击「测试 RAG」的回调 */
   onTestRag?: () => void
+  onManageQuestionBank?: () => void
 }
 
 function normalizePath(path: string): string {
   return path.replaceAll('\\', '/').replace(/^(\.\/|data\/)/, '')
 }
 
-export function CourseCard({ course, mode, canModify = false, onEnterChat, onEdit, onDelete, onTestRag }: CourseCardProps) {
+export function CourseCard({ course, mode, canModify = false, onEnterChat, onEdit, onDelete, onTestRag, onManageQuestionBank }: CourseCardProps) {
   const { user } = useAuth()
   const statuses = mode === 'teacher' ? resolveStatuses(course.status_flags) : []
 
@@ -82,7 +83,6 @@ export function CourseCard({ course, mode, canModify = false, onEnterChat, onEdi
 
       <p className="muted">{course.department} · {course.semester}</p>
       <p className="muted">{course.class_time}</p>
-      <p>{course.description || '暂无课程描述'}</p>
 
       <div className="course-card-actions">
         <button className="btn" onClick={handleEnterChat}>
@@ -119,6 +119,11 @@ export function CourseCard({ course, mode, canModify = false, onEnterChat, onEdi
         {onTestRag && (
           <button className="btn btn-outline" onClick={onTestRag}>
             {BTN_TEST_RAG}
+          </button>
+        )}
+        {mode === 'admin' && onManageQuestionBank && (
+          <button className="btn btn-outline" onClick={onManageQuestionBank}>
+            题库管理
           </button>
         )}
       </div>

@@ -51,3 +51,30 @@ export function IconNoMaterials({ size = 16 }: { size?: number }) {
     </svg>
   )
 }
+
+export function IconNoQuestionBank({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* 答题卡/清单轮廓 */}
+      <rect x="2" y="1.5" width="9" height="12.5" rx="1.2" stroke="currentColor" strokeWidth="1.2" />
+      <line x1="4.2" y1="4.5" x2="6.2" y2="4.5" stroke="currentColor" strokeWidth="1" />
+      <line x1="4.2" y1="7" x2="6.2" y2="7" stroke="currentColor" strokeWidth="1" />
+      <line x1="4.2" y1="9.5" x2="5.2" y2="9.5" stroke="currentColor" strokeWidth="1" />
+      <circle cx="6.2" cy="4.5" r="0.7" fill="currentColor" />
+      <circle cx="6.2" cy="7" r="0.7" fill="currentColor" />
+      {/* 空/未填提示 */}
+      <line x1="4.2" y1="11" x2="8.2" y2="11" stroke="currentColor" strokeWidth="0.9" strokeDasharray="1.2 1" />
+      <circle cx="12" cy="12" r="3.5" fill="#f2994a" />
+      <text x="12" y="14.2" textAnchor="middle" fontSize="5" fill="#fff" fontWeight="bold">
+        ?
+      </text>
+    </svg>
+  )
+}

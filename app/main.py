@@ -3,6 +3,7 @@ FastAPI 主应用入口
 """
 
 from contextlib import asynccontextmanager
+import logging
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -12,10 +13,19 @@ from app.api.routes import router as api_router
 from app.api.websocket import router as ws_router
 from app.api.auth_routes import router as auth_router
 from app.api.user_routes import router as user_router
+from app.api.question_bank_routes import router as question_bank_router
 from app.config import settings
 from app.agents.agent_manager import AgentManager
 from app.db import get_db
 from app.services.auth_service import auth_service
+
+
+def setup_logging() -> None:
+    """最小日志配置：确保业务 logger 的 INFO 级别可见。"""
+    logging.basicConfig(
+        level=getattr(logging, settings.log_level.upper(), logging.INFO),
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    )
 
 
 def print_config_info():
@@ -38,6 +48,7 @@ def print_config_info():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Application lifecycle management"""
+    setup_logging()
 
     # Print configuration information
     print_config_info()
@@ -88,6 +99,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router, prefix=settings.api_prefix)
     app.include_router(user_router, prefix=settings.api_prefix)
     app.include_router(api_router, prefix=settings.api_prefix)
+    app.include_router(question_bank_router, prefix=settings.api_prefix)
     app.include_router(ws_router, prefix=settings.ws_prefix)
     app.mount("/static", StaticFiles(directory="data"), name="static")
     

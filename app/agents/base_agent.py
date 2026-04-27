@@ -3,7 +3,9 @@ Agent 基类定义
 """
 
 from abc import ABC, abstractmethod
-from typing import AsyncGenerator, Optional, List, Tuple, Dict, Any
+from typing import AsyncGenerator, Dict, Any, List
+
+from app.agents.context.blocks import AnswerBlock
 
 
 class BaseAgent(ABC):
@@ -20,40 +22,39 @@ class BaseAgent(ABC):
         pass
     
     @abstractmethod
-    async def answer(
-        self, 
-        question: str, 
-        history: Optional[List[Tuple[str, str]]] = None
-    ) -> Dict[str, Any]:
+    async def ask(
+        self,
+        session_id: int,
+        question: str,
+    ) -> AnswerBlock:
         """
-        回答问题
-        
+        同步问答（非流式）。
+        负责：加载 context → RAG 检索 → LLM 生成 → 写入 QuestionBlock + AnswerBlock（含 reference）。
+
         Args:
-            question: 用户问题
-            history: 对话历史 [(role, content), ...]
-        
+            session_id: 数据库 session id（整数主键）
+            question:   用户提问文本
+
         Returns:
-            {
-                "answer": str,
-                "sources": List[str],
-                ...
-            }
+            已持久化的 AnswerBlock（含 reference）
         """
         pass
     
     @abstractmethod
-    async def answer_stream(
-        self, 
-        question: str, 
-        history: Optional[List[Tuple[str, str]]] = None
+    async def ask_stream(
+        self,
+        session_id: int,
+        question: str,
     ) -> AsyncGenerator[str, None]:
         """
-        流式回答问题
-        
+        流式问答。
+        Generator 逐 chunk yield 文本；全部 chunk 完成后，外部调用方
+        通过 agent.last_stream_answer_block 取得完整 AnswerBlock。
+
         Args:
-            question: 用户问题
-            history: 对话历史
-        
+            session_id: 数据库 session id（整数主键）
+            question:   用户提问文本
+
         Yields:
             回答的文本片段
         """
@@ -63,10 +64,10 @@ class BaseAgent(ABC):
     async def add_documents(self, documents: List[Dict[str, Any]]) -> int:
         """
         添加文档到知识库
-        
+
         Args:
             documents: 文档列表 [{"content": str, "metadata": dict}, ...]
-        
+
         Returns:
             添加的文档块数量
         """
@@ -85,4 +86,3 @@ class BaseAgent(ABC):
     async def shutdown(self) -> None:
         """关闭Agent，释放资源"""
         self._initialized = False
-

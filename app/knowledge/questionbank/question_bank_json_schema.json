@@ -1,0 +1,191 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://example.com/schemas/question-bank-payload.json",
+    "title": "QuestionBankPayload",
+    "type": "object",
+    "properties": {
+        "sets": {
+            "type": "array",
+            "default": [],
+            "description": "题单列表",
+            "items": {
+                "$ref": "#/$defs/QuestionSetPayload"
+            }
+        }
+    },
+    "required": [],
+    "$defs": {
+        "QuestionSetPayload": {
+            "type": "object",
+            "required": [
+                "title"
+            ],
+            "properties": {
+                "title": {
+                    "type": "string",
+                    "description": "题单标题"
+                },
+                "description": {
+                    "type": "string",
+                    "description": "题单描述（可空）",
+                    "default": ""
+                },
+                "questions": {
+                    "type": "array",
+                    "description": "题目列表（原始 dict，由 parse_question 校验）",
+                    "default": [],
+                    "maxItems": 500,
+                    "items": {
+                        "oneOf": [
+                            {
+                                "$ref": "#/$defs/ChoiceQuestion"
+                            },
+                            {
+                                "$ref": "#/$defs/ShortAnswerQuestion"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "OptionItem": {
+            "type": "object",
+            "required": [
+                "id",
+                "text"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "选项标识，如 A / B / C"
+                },
+                "text": {
+                    "type": "string",
+                    "description": "选项文本"
+                }
+            }
+        },
+        "BaseQuestionCommon": {
+            "type": "object",
+            "required": [
+                "type",
+                "stem"
+            ],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "description": "题目稳定 id（缺省时服务端自动生成）"
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "choice",
+                        "short_answer"
+                    ],
+                    "description": "题目类型"
+                },
+                "stem": {
+                    "type": "string",
+                    "maxLength": 2000,
+                    "description": "题干"
+                },
+                "analysis": {
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "default": null,
+                    "description": "题目解析（可空）"
+                },
+                "exam_point_summary": {
+                    "type": "string",
+                    "default": "",
+                    "description": "考点概述，用于向量 embedding"
+                },
+                "cognitive_dimension": {
+                    "type": "string",
+                    "enum": [
+                        "",
+                        "memorize",
+                        "understand",
+                        "apply",
+                        "analyze"
+                    ],
+                    "default": "",
+                    "description": "认知维度枚举值"
+                },
+                "difficulty": {
+                    "type": "string",
+                    "enum": [
+                        "",
+                        "easy",
+                        "medium",
+                        "hard"
+                    ],
+                    "default": "",
+                    "description": "难度枚举值"
+                }
+            }
+        },
+        "ChoiceQuestion": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/BaseQuestionCommon"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "type",
+                        "stem",
+                        "options",
+                        "correct_option_ids"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "choice"
+                        },
+                        "options": {
+                            "type": "array",
+                            "description": "选项列表",
+                            "maxItems": 26,
+                            "items": {
+                                "$ref": "#/$defs/OptionItem"
+                            }
+                        },
+                        "correct_option_ids": {
+                            "type": "array",
+                            "description": "正确选项 id 列表",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "ShortAnswerQuestion": {
+            "allOf": [
+                {
+                    "$ref": "#/$defs/BaseQuestionCommon"
+                },
+                {
+                    "type": "object",
+                    "required": [
+                        "type",
+                        "stem",
+                        "correct_answer"
+                    ],
+                    "properties": {
+                        "type": {
+                            "const": "short_answer"
+                        },
+                        "correct_answer": {
+                            "type": "string",
+                            "description": "参考答案文本"
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

@@ -48,6 +48,33 @@ export async function apiRequest<T>(
   return response.json() as Promise<T>
 }
 
+/**
+ * GET JSON；当响应为 404 时返回 null，不抛错（用于「资源尚未建立」的语义，如空题库）。
+ * 其他非 2xx 仍按 apiRequest 行为抛错。
+ */
+export async function apiGetOr404<T>(path: string, token?: string): Promise<T | null> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: 'GET',
+    headers: buildHeaders(token, true),
+  })
+  if (response.status === 404) {
+    return null
+  }
+  if (!response.ok) {
+    let detail = `HTTP ${response.status}`
+    try {
+      const data = (await response.json()) as { detail?: string }
+      if (data.detail) {
+        detail = data.detail
+      }
+    } catch {
+      // ignore parse errors
+    }
+    throw new Error(detail)
+  }
+  return response.json() as Promise<T>
+}
+
 export function getApiBaseUrl(): string {
   return API_BASE_URL
 }

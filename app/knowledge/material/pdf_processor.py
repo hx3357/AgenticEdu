@@ -11,7 +11,7 @@ from typing import List, Dict, Any, Optional
 import fitz  # PyMuPDF
 from PIL import Image
 
-from app.knowledge.ocr import get_batched_ocr_processor
+from app.knowledge.material.ocr import get_batched_ocr_processor
 
 
 class PDFProcessor:

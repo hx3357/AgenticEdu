@@ -3,6 +3,7 @@ Prompt模板管理
 定义各种场景下的Prompt模板
 """
 
+import json
 from typing import List, Dict, Any, Optional, Tuple
 
 from app.config import settings
@@ -70,10 +71,48 @@ class PromptTemplates:
 如果您有其他问题，欢迎继续提问！"""
 
     @classmethod
-    def build_system_prompt(cls, course_description: str) -> str:
+    def _build_course_meta(
+        cls,
+        course_name: str,
+        course_description: str = "",
+        semester: str = "",
+        class_time: str = "",
+        department: str = "",
+    ) -> str:
+        """将课程元信息格式化为结构化文本块，供 system prompt 使用"""
+        lines = [f"课程标题：{course_name}"]
+        if semester:
+            lines.append(f"学期：{semester}")
+        if class_time:
+            lines.append(f"上课时间：{class_time}")
+        if department:
+            lines.append(f"院系：{department}")
+        desc = course_description.strip()
+        if desc:
+            lines.append(f"课程描述：{desc}")
+        return "\n".join(lines)
+
+    @classmethod
+    def build_system_prompt(
+        cls,
+        course_name: str,
+        course_description: str = "",
+        semester: str = "",
+        class_time: str = "",
+        department: str = "",
+    ) -> str:
         """构建课程级 system prompt"""
-        description = course_description.strip() if course_description else "未提供课程描述。"
-        return settings.assistant_role_prompt.format(course_description=description)
+        course_meta = cls._build_course_meta(
+            course_name=course_name,
+            course_description=course_description,
+            semester=semester,
+            class_time=class_time,
+            department=department,
+        )
+        return (
+            settings.assistant_role_prompt.format(course_meta=course_meta)
+            + f"\n\n回答每条问题时，遵循如下的指示：{settings.retrieval_instruction_prompt}\n\n"
+        )
 
     @classmethod
     def build_retrieval_user_prompt(
@@ -86,9 +125,8 @@ class PromptTemplates:
         if not context_str.strip():
             return settings.no_context_reply_template.format(question=question)
         return (
-            f"{settings.retrieval_instruction_prompt}\n\n"
             f"参考内容：\n{context_str}\n\n"
-            f"学生问题：{question}"
+            f"用户问题：{question}"
         )
 
     @classmethod
@@ -96,12 +134,12 @@ class PromptTemplates:
         cls,
         question: str,
         context: List[Dict[str, Any]],
-        course_description: str,
+        system_prompt: str = "",
         history_messages: Optional[List[Dict[str, str]]] = None,
     ) -> List[Dict[str, str]]:
         """构建结构化消息，优先用于 chat(messages)"""
         messages: List[Dict[str, str]] = [
-            {"role": "system", "content": cls.build_system_prompt(course_description=course_description)}
+            {"role": "system", "content": system_prompt}
         ]
         if history_messages:
             messages.extend(history_messages)
@@ -198,6 +236,54 @@ class PromptTemplates:
         
         return "\n".join(formatted_parts)
     
+    @classmethod
+    def build_react_system_prompt(
+        cls,
+        base_system_prompt: str,
+        tool_schemas: List[Dict[str, Any]],
+        skill_descriptions: str = "",
+        protocol_prompt: str = "",
+    ) -> str:
+        """
+        在 base_system_prompt 基础上追加工具声明、skill 列表和输出协议，
+        构建完整的 ReAct system prompt。
+
+        Args:
+            base_system_prompt:   原有课程/角色 system prompt
+            tool_schemas:         OpenAI tools 格式的 schema 列表（来自 ToolRegistry）
+            skill_descriptions:   SkillRegistry.list_descriptions() 输出（多行 "- name: desc"）
+            protocol_prompt:      输出协议说明，默认取 settings.react_output_protocol_prompt
+
+        Returns:
+            完整的 ReAct system prompt 字符串
+        """
+        if not protocol_prompt:
+            protocol_prompt = settings.react_output_protocol_prompt
+
+        parts = [base_system_prompt.rstrip()]
+
+        # 工具声明区段
+        if tool_schemas:
+            schemas_json = json.dumps(tool_schemas, ensure_ascii=False, indent=2)
+            parts.append(
+                f"{settings.react_tool_section_header}\n"
+                f"以下工具可在解答过程中按需调用：\n"
+                f"```json\n{schemas_json}\n```"
+            )
+
+        # Skill 列表区段（仅 description，不含 body）
+        if skill_descriptions.strip():
+            parts.append(
+                f"{settings.react_skill_section_header}\n"
+                f"以下 skills 可通过 load_skill 工具加载：\n"
+                f"{skill_descriptions}"
+            )
+
+        # 输出协议区段
+        parts.append(protocol_prompt)
+
+        return "\n\n".join(parts)
+
     @classmethod
     def build_summary_prompt(cls, text: str, max_length: int = 200) -> str:
         """

@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef } from 'react'
 import { getWsBaseUrl } from '../services/api/client'
 import { displayNotification } from '../features/notifications/NotificationContext'
+import type { AnswerBlock } from '../types/api'
 
 // 与后端 settings.max_question_length 保持一致
 const MAX_QUESTION_LENGTH = 2000
@@ -44,11 +45,29 @@ function reducer(state: ChatStreamState, action: ChatAction): ChatStreamState {
 // 后端 WebSocket 消息类型
 // ---------------------------------------------------------------------------
 
-interface WsMessage {
-  type: 'chunk' | 'complete' | 'error'
+interface WsChunkMessage {
+  type: 'chunk'
   content: string
-  session_id?: string
 }
+
+interface WsCompleteMessage {
+  type: 'complete'
+  /** AnswerBlock 序列化后的完整 dict */
+  block: AnswerBlock
+  session_id: string
+}
+
+interface WsErrorMessage {
+  type: 'error'
+  content: string
+}
+
+interface WsWarningMessage {
+  type: 'warning'
+  content: string
+}
+
+type WsMessage = WsChunkMessage | WsCompleteMessage | WsErrorMessage | WsWarningMessage
 
 // ---------------------------------------------------------------------------
 // Hook 接口
@@ -58,14 +77,26 @@ interface UseChatStreamOptions {
   courseId: string
   sessionId: string
   token: string
-  /** 生成完成后的回调：传入权威完整回答和已发送的问题 */
-  onMessageComplete: (fullAnswer: string, question: string) => void
+  /**
+   * 生成完成后的回调：
+   *   block        - 服务端返回的权威 AnswerBlock
+   *   question     - 已发送的问题文本（quiz 续轮时为空字符串）
+   *   isQuizSubmit - 是否为 quiz 提交/放弃触发的续轮
+   */
+  onMessageComplete: (block: AnswerBlock, question: string, isQuizSubmit: boolean) => void
+}
+
+interface SubmitQuizOptions {
+  quizBlockId: string
+  answers: Array<{ question_id: string; user_answer: string }>
+  mode: 'submit' | 'abandon'
 }
 
 interface UseChatStreamReturn {
   chatStatus: ChatStatus
   streamingContent: string
   sendMessage: (question: string) => void
+  submitQuiz: (opts: SubmitQuizOptions) => void
 }
 
 // ---------------------------------------------------------------------------
@@ -92,13 +123,16 @@ export function useChatStream({
   // 每个 hook 实例使用固定 clientId，避免重渲染时 ID 变动
   const clientIdRef = useRef(`client-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`)
 
-  // 标记当前消息是否为第一个 chunk（避免闭包拿到过期 status）
+  // 标记当前消息是否为第一个 chunk
   const isFirstChunkRef = useRef(true)
 
   // 已发送但尚未完成的问题，供 onMessageComplete 回调使用
   const pendingQuestionRef = useRef('')
 
-  // 实时累积所有 chunk，作为 complete.content 为空时的 fallback
+  // 当前是否为 quiz 提交/放弃触发的续轮
+  const isQuizSubmitRef = useRef(false)
+
+  // 实时累积所有 chunk，作为 complete.block 解析失败时的 fallback content
   const accumulatedRef = useRef('')
 
   // onMessageComplete 始终持有最新引用，避免旧闭包问题
@@ -112,7 +146,6 @@ export function useChatStream({
     if (state.status === 'ready') return
     const handler = (e: BeforeUnloadEvent) => {
       e.preventDefault()
-      // 触发浏览器原生"离开页面？"对话框
       e.returnValue = ''
     }
     window.addEventListener('beforeunload', handler)
@@ -152,28 +185,33 @@ export function useChatStream({
     // --- 初始化状态 ---
     dispatch({ type: 'SEND' })
     pendingQuestionRef.current = trimmed
+    isQuizSubmitRef.current = false
     accumulatedRef.current = ''
     isFirstChunkRef.current = true
 
-    // 关闭上一个可能未完成的连接
-    if (wsRef.current) {
-      wsRef.current.onclose = null // 阻止旧连接的 onclose 触发 ERROR
-      wsRef.current.close()
-    }
-
-    const ws = new WebSocket(`${getWsBaseUrl()}/chat/${clientIdRef.current}`)
-    wsRef.current = ws
-
-    ws.onopen = () => {
+    _openWs((ws) => {
       ws.send(
         JSON.stringify({
+          type: 'chat',
           token,
           course_id: courseId,
           session_id: sessionId,
           question: trimmed,
         }),
       )
+    })
+  }
+
+  function _openWs(onOpen: (ws: WebSocket) => void): void {
+    if (wsRef.current) {
+      wsRef.current.onclose = null
+      wsRef.current.close()
     }
+
+    const ws = new WebSocket(`${getWsBaseUrl()}/chat/${clientIdRef.current}`)
+    wsRef.current = ws
+
+    ws.onopen = () => onOpen(ws)
 
     ws.onmessage = (event: MessageEvent) => {
       let msg: WsMessage
@@ -194,13 +232,26 @@ export function useChatStream({
           dispatch({ type: 'APPEND_CHUNK', chunk: msg.content })
         }
       } else if (msg.type === 'complete') {
-        // 以后端 complete.content 为权威值，fallback 到前端累积内容
-        const fullAnswer = msg.content?.trim() || accumulatedRef.current
         dispatch({ type: 'COMPLETE' })
-        onMessageCompleteRef.current(fullAnswer, pendingQuestionRef.current)
+        try {
+          const block = msg.block
+          if (!block.content?.trim()) {
+            block.content = accumulatedRef.current
+          }
+          onMessageCompleteRef.current(block, pendingQuestionRef.current, isQuizSubmitRef.current)
+        } catch (parseErr) {
+          displayNotification({
+            caller: 'useChatStream',
+            type: 'error',
+            title: '消息解析失败',
+            content: `AnswerBlock 解析异常: ${String(parseErr)}`,
+          })
+        }
       } else if (msg.type === 'error') {
         displayNotification({ caller: 'useChatStream', type: 'error', title: '回答出错', content: msg.content })
         dispatch({ type: 'ERROR' })
+      } else if (msg.type === 'warning') {
+        displayNotification({ caller: 'useChatStream', type: 'warning', title: '上下文加载警告', content: msg.content })
       }
     }
 
@@ -212,7 +263,6 @@ export function useChatStream({
     }
 
     ws.onclose = (event: CloseEvent) => {
-      // 仅在非正常关闭且处于进行中状态时提示错误
       if (!event.wasClean && stateRef.current.status !== 'ready') {
         displayNotification({ caller: 'useChatStream', type: 'error', title: '连接断开', content: '与服务器的连接意外断开，请重试' })
         dispatch({ type: 'ERROR' })
@@ -220,9 +270,37 @@ export function useChatStream({
     }
   }
 
+  function submitQuiz({ quizBlockId, answers, mode }: SubmitQuizOptions): void {
+    if (!sessionId) {
+      displayNotification({ caller: 'useChatStream', type: 'warning', title: '操作有误', content: '请先选择一个会话' })
+      return
+    }
+    if (stateRef.current.status !== 'ready') return
+
+    dispatch({ type: 'SEND' })
+    pendingQuestionRef.current = ''
+    isQuizSubmitRef.current = true
+    accumulatedRef.current = ''
+    isFirstChunkRef.current = true
+
+    _openWs((ws) => {
+      ws.send(
+        JSON.stringify({
+          type: mode === 'submit' ? 'quiz_submit' : 'quiz_abandon',
+          token,
+          course_id: courseId,
+          session_id: sessionId,
+          quiz_block_id: quizBlockId,
+          answers,
+        }),
+      )
+    })
+  }
+
   return {
     chatStatus: state.status,
     streamingContent: state.streamingContent,
     sendMessage,
+    submitQuiz,
   }
 }

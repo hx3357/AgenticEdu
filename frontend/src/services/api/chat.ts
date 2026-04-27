@@ -1,12 +1,10 @@
-import type { AskResponse, ChatMessage, SessionItem } from '../../types/api'
+import type { AskResponse, ContextBlock, SessionDetail, SessionItem } from '../../types/api'
 import { apiRequest } from './client'
 
 export function listSessions(token: string, courseId: string) {
   return apiRequest<{ default_session_id: string; sessions: SessionItem[] }>(
     `/courses/${courseId}/sessions`,
-    {
-      token,
-    },
+    { token },
   )
 }
 
@@ -19,9 +17,10 @@ export function createSession(token: string, courseId: string, title?: string) {
 }
 
 export function getSessionDetail(token: string, sessionId: string) {
-  return apiRequest<{ session: SessionItem & { messages: ChatMessage[] } }>(`/sessions/${sessionId}`, {
-    token,
-  })
+  return apiRequest<{ session: SessionDetail; blocks: ContextBlock[]; warnings: string[] }>(
+    `/sessions/${sessionId}`,
+    { token },
+  )
 }
 
 export function resetSession(token: string, sessionId: string) {
